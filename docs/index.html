@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="DevMap is a community resource that organizes and harmonizes data from published human developmental atlases.">
+<title>DevMap | Genes and tissues across human development</title>
+<style>
+:root{color-scheme:light;--ink:#122f49;--muted:#476072;--teal:#116a70;--line:#d3e3e1;--paper:#fbfcfa;--mist:#edf6f3;--gold:#e8ad58}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.12}a{color:#075e67;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #9b570b;outline-offset:3px}
+.wrap{width:min(1120px,calc(100% - 36px));margin:auto}.top{border-bottom:1px solid var(--line);background:#fff}.bar{display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:64px}.brand{font-weight:780;letter-spacing:-.05em;font-size:1.55rem;color:var(--ink);text-decoration:none}.brand span{color:var(--teal)}nav{display:flex;flex-wrap:wrap;gap:clamp(10px,3vw,30px)}nav a{font-size:.9rem;font-weight:650;color:var(--muted);text-decoration:none}
+.hero{padding:clamp(34px,6vw,72px) 0;background:linear-gradient(112deg,#edf6f3 0%,#f8faf7 65%,#fff 100%);border-bottom:1px solid var(--line)}.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(210px,320px);gap:clamp(24px,6vw,64px);align-items:center}
+.kicker{font-size:.77rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--teal);margin-bottom:12px}.hero h1{font-size:clamp(2.25rem,5.5vw,3.85rem);font-weight:800;letter-spacing:-.065em;max-width:18ch}.lede{margin:16px 0 21px;font-size:clamp(1rem,1.6vw,1.18rem);max-width:58ch;color:var(--muted)}
+.logo{width:100%;height:auto;border-radius:24px;border:1px solid var(--line);display:block;background:#fff;box-shadow:0 12px 32px #193d5010}
+label{font-weight:750}.search{max-width:560px}.search-box{display:flex;gap:8px;margin-top:6px}.search-box input{min-width:0;flex:1;background:white;border:1px solid #94b3b2;border-radius:9px;padding:9px 12px;color:var(--ink)}
+.primary{border:1px solid #0a6266;background:#116a70;color:white;border-radius:9px;padding:9px 15px;font-weight:700}
+.examples{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:7px;font-size:.83rem;color:var(--muted)}.pill{border:1px solid #afc9c6;background:#fff;color:#115862;border-radius:20px;padding:2px 9px;font-size:.8rem}
+.result{background:white;border:1px solid var(--line);border-radius:10px;margin-top:11px;padding:11px 13px;max-width:560px}.result p+p{margin-top:5px}.result ul{margin:.35rem 0 0;padding-left:1.2rem}.result:empty{display:none}
+main section:not(.hero){padding:38px 0}.section-title{font-size:clamp(1.55rem,3.3vw,2.1rem);letter-spacing:-.035em}.section-note{margin:9px 0 20px;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{padding:18px;background:#fff;border:1px solid var(--line);border-radius:13px;display:flex;flex-direction:column;gap:11px;min-width:0}.card h3{font-size:1.23rem}.card p{color:var(--muted);line-height:1.47}.status{align-self:flex-start;font-size:.73rem;font-weight:750;padding:2px 8px;border-radius:20px;color:#105052;background:var(--mist)}.future{background:#faf2de;color:#67490c}.facts{font-size:.84rem;line-height:1.45}.card .links{margin-top:auto;padding-top:2px;display:flex;flex-wrap:wrap;gap:7px 15px}.card .links a{font-weight:650;font-size:.88rem}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:24px;border-top:1px solid var(--line)}.info p{margin-top:10px;color:var(--muted)}footer{padding:19px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}.skip{position:absolute;top:-100px;left:10px}.skip:focus{top:10px;background:white;padding:7px;z-index:2}
+@media(max-width:770px){.cards{grid-template-columns:1fr 1fr}.hero-grid{grid-template-columns:minmax(0,1fr) minmax(135px,215px);gap:17px}}
+@media(max-width:550px){.hero-grid,.cards,.info{grid-template-columns:1fr}.hero-grid .logo{grid-row:1;width:136px}.hero h1{max-width:15ch}.bar{min-height:56px}.bar nav{gap:10px;font-size:.81rem}main section:not(.hero){padding:28px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="./assets/releases.js" defer></script><script src="./assets/search.js" defer></script>
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap bar"><a class="brand" href="./" aria-label="DevMap home">Dev<span>Map</span></a>
+<nav aria-label="Main navigation"><a href="#resources">Resources</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a></nav>
+</div></header>
+<main id="main">
+<section class="hero" aria-labelledby="intro"><div class="wrap hero-grid">
+<div><p class="kicker">An open research resource</p>
+<h1 id="intro">Explore the roles genes play in human development</h1>
+<p class="lede">DevMap is a community resource that organizes and harmonizes data from published human developmental atlases. It gives researchers a common way to explore where and when genes are active across tissues and stages, and to interpret those patterns alongside curated evidence about gene function and links to developmental disorders and other diseases. Each view credits and links to the original studies.</p>
+<form id="gene-search" class="search" role="search"><label for="gene">Find a gene in the released collections</label>
+<div class="search-box"><input id="gene" type="search" placeholder="Gene symbol or HGNC ID" maxlength="45" required autocomplete="off" spellcheck="false"><button class="primary" type="submit">Search</button></div>
+<div class="examples"><span>Try:</span><button class="pill" type="button" data-example="JAG1">JAG1</button><button class="pill" type="button" data-example="SOX10">SOX10</button></div>
+</form>
+<div id="answer" class="result" role="status" aria-live="polite"></div>
+<noscript><p>Enable JavaScript for gene search, or use the release links below.</p></noscript>
+</div>
+<img class="logo" src="./assets/devmap.png" alt="DevMap logo" width="1254" height="1254">
+</div></section>
+<section class="wrap" id="resources" aria-labelledby="resources-title">
+<h2 id="resources-title" class="section-title">Resources</h2><p class="section-note">Start with a released collection or follow the atlas work as it develops.</p>
+<div class="cards">
+<article class="card"><span class="status">Public data release</span><h3>DevMap-CHD</h3>
+<p>A registry of genes reported or evaluated in congenital heart defect studies and resources. Each membership links back to its source and definition.</p>
+<p class="facts"><strong>662 genes · 14 source sets</strong><br>Release 2026.09.08 · CC0 for derived data</p>
+<div class="links"><a href="https://doi.org/10.5281/zenodo.22934496">Release and downloads</a><a href="https://github.com/TaylorResearchLab/DevMap-CHD">Methods and code</a></div></article>
+<article class="card"><span class="status">Public data release</span><h3>DevMap-NCC</h3>
+<p>Literature-curated gene sets for neural crest development and ciliary processes, with references and definitions for each module.</p>
+<p class="facts"><strong>163 genes · 8 modules</strong><br>Version 1 · CC BY 4.0</p>
+<div class="links"><a href="https://doi.org/10.5281/zenodo.24971577">Release and downloads</a></div></article>
+<article class="card"><span class="status future">Browser in preparation</span><h3>Developing Heart Atlas Browser</h3>
+<p class="facts"><strong>Source atlases:</strong> <a href="https://doi.org/10.1038/s41586-026-11125-y">Cranley et al.</a> and <a href="https://doi.org/10.1038/s41588-025-02352-6">Lázár et al.</a></p>
+<p>DevMap’s companion browser will let researchers compare gene expression across the published atlases by age and anatomical niche, with each study’s original labels and sampling visible.</p></article>
+</div></section>
+<div class="wrap info">
+<section id="cite"><h2 class="section-title">Cite the release you used</h2><p>Use the version-specific DOI on the release card. Cite the original studies or resources where their evidence supports your work.</p></section>
+<section id="contribute"><h2 class="section-title">Help improve DevMap</h2><p>For DevMap-CHD, <a href="https://github.com/TaylorResearchLab/DevMap-CHD/issues">suggest a correction or source on GitHub</a>. Include a publication or database link and tell us which gene or source set it affects.</p></section>
+</div>
+</main><footer><div class="wrap"><span>DevMap · A community research resource</span><a href="https://zenodo.org/communities/devmap/records">DevMap releases on Zenodo</a></div></footer>
+</body></html>
