@@ -20,7 +20,17 @@ const {chromium}=require("playwright");
    if(process.env.SCREENSHOT)await p.screenshot({path:process.env.SCREENSHOT,fullPage:true});
    await p.setViewportSize({width:390,height:844});
    assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth),390);
-   assert.equal(await p.locator('a[href="https://doi.org/10.5281/zenodo.24971577"]').count(),1);
+   assert.equal(await p.locator('#resources a[href="https://doi.org/10.5281/zenodo.24971577"]').count(),1);
+   assert.equal(await p.locator("#function-module option").count(),8);
+   for(const [name,target] of [["Explore communities","#communities"],["Explore cell types","#cell-types"],["Explore functions","#functions"]]){
+     await p.getByRole("link",{name,exact:true}).click();
+     assert.ok(new URL(p.url()).hash===target);
+   }
+   await p.locator("#function-module").selectOption("CARDIAC NCC");
+   const first=p.locator("#module-members button").first(), gene=(await first.innerText()).trim();
+   await first.click();
+   assert.ok((await p.locator("#answer strong").innerText()).startsWith(gene));
+   assert.equal(await p.locator("#gene").evaluate(el=>el===document.activeElement),true);
    assert.deepEqual(errors,[]);
    console.log("DEVMAP_HOME_BROWSER_PASS desktop and mobile; local logo and release search");
  }finally{await b.close()}
