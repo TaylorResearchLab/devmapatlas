@@ -20,3 +20,11 @@ function search(){
 }
 form.addEventListener("submit",e=>{e.preventDefault();search()});
 document.querySelectorAll("[data-example]").forEach(button=>button.addEventListener("click",()=>{input.value=button.dataset.example;search()}));
+
+// Show an actual result from the release index without requiring a first click.
+input.value="JAG1";
+search();
+input.value="";
+const example=el("p","Example result");
+example.className="panel-kicker";
+answer.prepend(example);
