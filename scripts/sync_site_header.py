@@ -19,13 +19,12 @@ NAV = (
 
 
 def header(page):
-    home = " site-header--home" if page == "index.html" else ""
     links = []
     for href, label in NAV:
         current = ' aria-current="page"' if href == f"./{page}" else ""
         links.append(f'<a href="{href}"{current}>{label}</a>')
     return (
-        f'<header class="site-header{home}"><div class="site-header__inner">\n'
+        '<header class="site-header"><div class="site-header__inner">\n'
         '<a class="site-header__brand" href="./" aria-label="DevMap home">'
         '<img class="site-header__logo" src="./assets/devmap.png" alt="" width="80" height="80">'
         '<span>Dev<span class="site-header__accent">Map</span></span></a>\n'
