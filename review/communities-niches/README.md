@@ -20,3 +20,9 @@ This first view is limited to dataset and niche browsing. Cluster navigation and
 ## Split navigation
 
 Run `split.py --heart ./inputs/heart.html --skin ./inputs/skin-browser --out ./preview` on a freshly built preview to separate Datasets from Communities. Use `--results-only` on a separate build for the public release candidate. That option retains section-level aggregates and enrichment, removes spot-level weights and coordinates from all dataset payloads, and keeps the separately computed gene UMAP and cluster membership. Do not copy the full preview over the public web root. No underlying source figures, exact spot weights, or raw data matrices should be served.
+
+## Cranley Feature Explorer: all scored terms
+
+Run `python review/communities-niches/build_features.py --heart ./inputs/heart.html --gmt ./inputs/c5.go.bp.v2026.1.Hs.symbols.gmt` (NumPy and SciPy required). Use the frozen heart atlas with the original stage-specific peak-niche assignments and the matching MSigDB release. Compare positive peak-specific genes in each niche and age with all eligible genes at that age, test the original 10–500 eligible-gene sets by the one-sided hypergeometric tail, and adjust by Benjamini–Hochberg within each niche and age. The builder stops if any previously published result fails replay. The browser shows all tested overlaps, including zero, with significance marked separately. It does not infer pathway activity.
+
+The public index and lazy-loaded shards store aggregate counts and q-values only. The private heart HTML and the GMT are not bundled. Use a current browser with gzip stream support; no network request to another service is needed to run the checked-out site.

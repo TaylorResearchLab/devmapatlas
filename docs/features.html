@@ -4,9 +4,9 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Explore Features | DevMap</title>
 <link rel="stylesheet" href="./assets/communities.css">
-<link rel="stylesheet" href="./assets/features.css">
-<script src="./assets/cranley-feature-results.js?v=1" defer></script>
-<script src="./assets/features.js?v=1" defer></script>
+<link rel="stylesheet" href="./assets/features.css?v=2">
+<script src="./assets/cranley-feature-results.js?v=2" defer></script>
+<script src="./assets/features.js?v=2" defer></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="./index.html">DevMap</a><nav aria-label="Main"><a href="./communities.html">Communities</a><a href="./datasets.html">Datasets</a><a href="./index.html#gene-search">Find a gene</a><a href="./features.html" aria-current="page">Explore Features</a></nav></div></header>
@@ -24,11 +24,11 @@
 </section>
 <section id="results" aria-labelledby="heat-title" hidden>
 <p class="eyebrow">Cranley · niche enrichment by PCW</p><h2 id="heat-title"></h2>
-<p class="muted">Color shows fold overrepresentation for results in the saved export, not expression or pathway activity. Adjusted q-values are from the original niche-by-age screens.</p>
-<div class="key muted"><span><i class="reported"></i> Reported result</span><span><i class="unreported"></i> Result not in export</span><span><i class="unscored"></i> Niche present, not scored</span><span><i class="absent"></i> Niche not listed</span></div>
+<p class="muted">Every tested result is shown. Teal indicates above-expected overlap, gold below-expected overlap, and 1× is the expected overlap. An asterisk and border mark q &lt; 0.05. Color does not measure expression or pathway activity.</p>
+<div class="key muted"><span><i class="reported"></i> Above expected</span><span><i class="below"></i> Below expected</span><span><i class="significant"></i> * Significant</span><span><i class="untested"></i> Gene set not eligible</span><span><i class="unscored"></i> Niche present, not scored</span><span><i class="absent"></i> Niche not listed</span></div>
 <div id="feature-detail" class="detail" aria-live="polite"></div>
 <div class="heat-scroll" tabindex="0" aria-label="Scrollable niche-by-age heatmap"><table id="heatmap"></table></div>
-<p class="muted">This view indexes the reported GO BP terms, not every term tested. Empty cells are not zeros or evidence of no enrichment. Study niche labels are preserved. PCW = postconception weeks.</p>
+<p class="muted">GO Biological Process, MSigDB 2026.1.Hs. Tests compare genes with positive peak specificity in each niche with the eligible background for that age. Adjusted q-values use Benjamini–Hochberg within each niche and age. A tested zero is shown as 0×; blanks have no test. PCW = postconception weeks.</p>
 </section>
 </main></body>
 </html>
