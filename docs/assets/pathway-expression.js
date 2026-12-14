@@ -172,6 +172,7 @@
       overviewResults.replaceChildren();
       add(overviewResults,'p','Sorted by the active pathway’s expression score. These are descriptive scores, not enrichment p-values. Select a niche to see its genes.').className='muted';
       const wrap=add(overviewResults,'div');wrap.className='heat-scroll';
+        wrap.tabIndex=0;wrap.setAttribute('aria-label','Scrollable community results');
       const t=add(wrap,'table'), head=add(add(t,'thead'),'tr');
       for(const x of ['Niche and age','Spots',...chosen.map(label)]) add(head,'th',x).scope='col';
       const rows=index.grid.map(([age,niche],i)=>{
@@ -188,5 +189,129 @@
       }
     }
     return {setTerm(t){term=t;render();},setPosition(i){box.value=i;render();}};
+  };
+
+  window.attachCranleyCommunityFeatures = (index, label) => {
+    const $ = id => document.getElementById(id);
+    const byNiche = $('feature-by-niche'), byCommunity = $('feature-by-community');
+    const niche = $('feature-niche-view'), community = $('feature-community-view');
+    if (!byNiche || !byCommunity || !niche || !community) return;
+    const out = $('feature-community-results'), status = $('feature-community-status');
+    let term, generation = 0, memberships;
+
+    function add(parent, tag, value) {
+      const node = document.createElement(tag);
+      if (value !== undefined) node.textContent = value;
+      parent.append(node);
+      return node;
+    }
+    function setMode(mode) {
+      niche.hidden = mode !== 'niche';
+      community.hidden = mode !== 'community';
+      $('pin-pathway').hidden = !community.hidden;
+      byNiche.setAttribute('aria-pressed', String(!niche.hidden));
+      byCommunity.setAttribute('aria-pressed', String(!community.hidden));
+      if (!community.hidden && term) void render();
+      else ++generation;
+    }
+    byNiche.onclick = () => setMode('niche');
+    byCommunity.onclick = () => setMode('community');
+
+    function groups() {
+      if (!memberships) memberships = fetch('./cranley-communities.html').then(async response => {
+        if (!response.ok) throw Error('Could not load community membership');
+        const html = new DOMParser().parseFromString(await response.text(),'text/html');
+        return JSON.parse(html.getElementById('cluster').textContent).groups;
+      }).catch(error => { memberships = null; throw error; });
+      return memberships;
+    }
+    function statistics(communities, plot, pathway) {
+      const N = plot.length, M = pathway.size;
+      const logFactorial = new Float64Array(N+1);
+      for(let i=2;i<=N;++i) logFactorial[i]=logFactorial[i-1]+Math.log(i);
+      const choose=(n,r)=>logFactorial[n]-logFactorial[r]-logFactorial[n-r];
+      const bySymbol = new Map(plot.map(([gene],i)=>[gene,i]));
+      const seen=new Set();
+      const results = Object.entries(communities).map(([id,group])=>{
+        const member=group.symbols.map(g=>bySymbol.get(g));
+        if(member.some(i=>i===undefined || seen.has(i))) throw Error('Community and gene map do not match');
+        member.forEach(i=>seen.add(i));
+        const overlap=member.filter(i=>pathway.has(i)), n=member.length, k=overlap.length;
+        const expected=M*n/N;
+        let p=1;
+        if(k>0){
+          p=0;
+          for(let x=k;x<=Math.min(n,M);++x) p+=Math.exp(choose(M,x)+choose(N-M,n-x)-choose(N,n));
+          p=Math.min(1,p);
+        }
+        return {id,member,overlap,expected,fold:expected?k/expected:0,p,q:1};
+      });
+      if(seen.size!==N) throw Error('Community background is incomplete');
+      results.sort((a,b)=>a.p-b.p || Number(a.id)-Number(b.id));
+      let min=1;
+      for(let i=results.length-1;i>=0;--i) results[i].q=min=Math.min(min,results[i].p*results.length/(i+1));
+      return results;
+    }
+    function map(canvas, plot, row) {
+      const ctx=canvas.getContext('2d');
+      ctx.clearRect(0,0,680,420);
+      function draw(ids,r,color) {
+        ctx.beginPath();ctx.fillStyle=color;
+        for(const i of ids){const [,x,y]=plot[i];ctx.moveTo(x+r,y);ctx.arc(x,y,r,0,2*Math.PI);}
+        ctx.fill();
+      }
+      draw(plot.keys(),1.4,'#d1dbe1');
+      draw(row.member,2.4,'#7e8fac');
+      draw(row.overlap,3.6,'#086765');
+      canvas.setAttribute('aria-label','Gene UMAP of community '+row.id+' with '+row.overlap.length+' overlapping pathway genes highlighted');
+    }
+    async function render() {
+      const token=++generation, active=term;
+      out.replaceChildren();status.textContent='Loading community overlaps…';
+      try {
+        const [data,plot,sets]=await Promise.all([groups(),bundle('plot'),bundle('set-'+index.terms[active])]);
+        if(token!==generation)return;
+        const pathway=new Set(sets[active]||[]);
+        status.textContent=label(active)+': '+pathway.size.toLocaleString()+' pathway genes in the '+plot.length.toLocaleString()+'-gene Cranley map.';
+        if(!pathway.size){add(out,'p','None of this pathway’s genes are in the map.');return;}
+        const rows=statistics(data,plot,pathway);
+        const layout=add(out,'div');layout.className='expression-layout';
+        const left=add(layout,'div'), right=add(layout,'div');
+        const title=add(left,'h4');
+        const canvas=add(left,'canvas'); canvas.width=680; canvas.height=420;
+        canvas.style.width='100%';canvas.style.height='auto';
+        canvas.setAttribute('role','img');
+        const note=add(left,'p','Gray: other genes. Blue-gray: selected community. Teal: pathway genes in that community.');
+        note.className='muted';
+        const links=add(left,'p'), overlap=add(left,'p');
+        const wrap=add(right,'div');wrap.className='heat-scroll';
+        wrap.style.maxHeight='27rem';wrap.style.overflow='auto';
+        const table=add(wrap,'table');table.setAttribute('aria-label','All gene communities for the selected pathway');
+        const header=add(add(table,'thead'),'tr');
+        for(const item of ['Community','Overlap','Expected','Fold','q-value'])add(header,'th',item).scope='col';
+        const body=add(table,'tbody'), buttons=[];
+        function select(row) {
+          title.textContent='Gene UMAP · Community '+row.id;
+          links.replaceChildren();const link=add(links,'a','Open community '+row.id);link.href='./cranley-communities.html#cluster='+encodeURIComponent(row.id);
+          const symbols=row.overlap.map(i=>plot[i][0]).sort();
+          overlap.textContent=symbols.length?symbols.join(', '):'No overlap with this pathway.';
+          for(const [button,id] of buttons)button.setAttribute('aria-pressed',String(id===row.id));
+          map(canvas,plot,row);
+        }
+        for(const row of rows) {
+          const tr=add(body,'tr'), button=add(add(tr,'td'),'button','C'+row.id);
+          button.type='button';button.onclick=()=>select(row);buttons.push([button,row.id]);
+          add(tr,'td',row.overlap.length+' / '+row.member.length);
+          add(tr,'td',row.expected.toFixed(2));
+          add(tr,'td',row.fold.toFixed(2)+'×');
+          const q=row.q<.001?row.q.toExponential(2):row.q.toFixed(3);
+          add(tr,'td',q+(row.q<.05?' *':''));
+        }
+        select(rows[0]);
+      } catch (error) {
+        if(token===generation)status.textContent='Community results could not load. Select By community to retry.';
+      }
+    }
+    return {setTerm(t){term=t;if(!community.hidden)void render();}};
   };
 })();
