@@ -1,0 +1,47 @@
+"use strict";
+const $=id=>document.getElementById(id), d=JSON.parse($("cluster").textContent);
+const el=(tag,text)=>Object.assign(document.createElement(tag),text===undefined?{}:{textContent:text});
+const option=(k,label)=>Object.assign(el("option",label),{value:k});
+const labels={"h.all":"Hallmark","c2.cp":"C2.CP","c5.go.bp":"C5 GO BP","devmap.ncc":"DevMap-NCC"};
+$("title").textContent=d.name;$("method").textContent=d.method;$("niches").href=d.dataset;
+for(const [k,g] of Object.entries(d.groups))$("group").append(option(k,"C"+k+(g.name?" · "+g.name:"")+" ("+g.symbols.length+" genes)"));
+const defaultGroup=d.study.startsWith("Cranley")?"3":Object.keys(d.groups)[0], requested=new URLSearchParams(location.hash.slice(1)).get("cluster");
+$("group").value=Object.hasOwn(d.groups,requested)?requested:defaultGroup;
+const c=$("plot"),ctx=c.getContext("2d");
+const xs=d.points.map(p=>p[1]),ys=d.points.map(p=>p[2]),mx=(Math.min(...xs)+Math.max(...xs))/2,my=(Math.min(...ys)+Math.max(...ys))/2;
+const scale=Math.min(635/(Math.max(...xs)-Math.min(...xs)||1),373/(Math.max(...ys)-Math.min(...ys)||1));
+const plot=d.points.map(([g,x,y,k])=>[340+(x-mx)*scale,210+(y-my)*scale,String(k),g]);
+function map(k){
+ ctx.clearRect(0,0,c.width,c.height);
+ for(const active of [false,true]){
+  ctx.fillStyle=active?"#086765":"#b8c5ce";ctx.globalAlpha=active?.94:.64;
+  for(const [x,y,g] of plot)if((g===k)===active){ctx.beginPath();ctx.arc(x,y,active?3.1:1.8,0,Math.PI*2);ctx.fill()}
+ }
+ ctx.globalAlpha=1;c.setAttribute("aria-label","Gene UMAP, C"+k+" highlighted");
+}
+function near(e){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/r.width,y=(e.clientY-r.top)*c.height/r.height;
+ let distance=12*12,best=null;for(const p of plot){const z=(x-p[0])**2+(y-p[1])**2;if(z<distance){best=p;distance=z}}return best}
+c.onclick=e=>{const p=near(e);if(p){$("group").value=p[2];select()}};
+c.onpointermove=e=>{const p=near(e);c.title=p?p[3]+" · C"+p[2]:""};
+function genes(){
+ const all=d.groups[$("group").value].symbols,q=$("symbol").value.toUpperCase().trim(),v=all.filter(s=>s.includes(q));
+ $("n").textContent=v.length.toLocaleString()+" of "+all.length.toLocaleString()+" member genes";
+ $("genes").replaceChildren(...v.map(s=>el("span",s)));
+}
+function enrich(){
+ const k=$("collection").value,t=d.groups[$("group").value].terms.filter(x=>!k||x[1]===k).sort((a,b)=>a[5]-b[5]);
+ if(!t.length){$("terms").replaceChildren(el("p","No results in this collection."));return}
+ const tab=el("table");tab.className="terms";const head=tab.createTHead().insertRow();
+ for(const v of ["Term","Collection","Hits","Fold","q"]){const h=el("th",v);h.scope="col";head.append(h)}
+ const body=tab.createTBody();
+ for(const [term,col,hits,exp,fold,q] of t){const r=body.insertRow();
+  for(const v of [term,labels[col]||col,hits,Number(fold).toFixed(2),Number(q).toPrecision(3)])r.insertCell().textContent=v;
+ }
+ const clip=el("div");clip.className="clip";clip.append(tab);$("terms").replaceChildren(clip);
+}
+function select(){
+ const k=$("group").value;history.replaceState(null,"","#cluster="+encodeURIComponent(k));map(k);genes();
+ const cols=[...new Set(d.groups[k].terms.map(x=>x[1]))];
+ $("collection").replaceChildren(option("","All"),...cols.map(s=>option(s,labels[s]||s)));enrich()
+}
+$("group").onchange=select;$("symbol").oninput=genes;$("collection").onchange=enrich;select();

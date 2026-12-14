@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>__TITLE__ communities | DevMap</title><link rel="stylesheet" href="./assets/communities.css">
+<header><div class="wrap bar"><a class="brand" href="./index.html">DevMap</a><nav><a href="./communities.html" aria-current="page">Communities</a><a href="./datasets.html">Datasets</a><a href="./index.html#gene-search">Find a gene</a></nav></div></header>
+<main class="wrap"><p class="eyebrow">DevMap / Gene communities</p><aside class="citation"><strong>Citation:</strong> __SOURCE__</aside>
+<h1 id="title"></h1><p id="method"></p><p><a id="niches">Open the dataset’s niches</a></p><label>Community <select id="group" aria-label="Community"></select></label>
+<div class="grid"><section><h2>Gene UMAP</h2><canvas width="680" height="420" id="plot" class="chart" role="img" aria-label="Gene UMAP"></canvas><p class="muted">Each dot is a gene. Teal highlights the selected community. Click a dot or choose from the list.</p><label>Filter member genes <input id="symbol" type="search"></label><p id="n" role="status"></p><div id="genes" class="genes"></div></section>
+<section><h2>Community enrichment</h2><label>Gene-set collection <select id="collection" aria-label="Gene-set collection"></select></label><div id="terms"></div></section></div>
+</main><script type="application/json" id="cluster">__PAYLOAD__</script><script src="./assets/clusters.js"></script></html>
