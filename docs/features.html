@@ -6,8 +6,8 @@
 <link rel="stylesheet" href="./assets/communities.css">
 <link rel="stylesheet" href="./assets/features.css?v=3">
 <script src="./assets/cranley-feature-results.js?v=2" defer></script>
-<script src="./assets/pathway-expression.js?v=1" defer></script>
-<script src="./assets/features.js?v=3" defer></script>
+<script src="./assets/pathway-expression.js?v=3" defer></script>
+<script src="./assets/features.js?v=4" defer></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="./index.html">DevMap</a><nav aria-label="Main"><a href="./communities.html">Communities</a><a href="./datasets.html">Datasets</a><a href="./index.html#gene-search">Find a gene</a><a href="./features.html" aria-current="page">Explore Features</a></nav></div></header>
@@ -23,7 +23,20 @@
 <p class="muted" id="search-status" role="status"></p>
 <div id="match-picker" hidden><label for="feature-term">Matching GO biological processes</label><select id="feature-term"></select> <button type="button" id="pin-pathway">Keep for comparison</button></div>
 </section>
-<section id="results" aria-labelledby="heat-title" hidden>
+<section id="results" aria-label="Feature search results" hidden>
+<div class="expression-controls" role="group" aria-label="Explore the feature by">
+<button id="feature-by-niche" type="button" aria-pressed="true">By niche</button>
+<button id="feature-by-community" type="button" aria-pressed="false">By community</button>
+</div>
+<section id="feature-community-view" aria-labelledby="feature-community-title" hidden>
+<p class="eyebrow">Cranley · gene community enrichment</p>
+<h2 id="feature-community-title">Which gene communities overlap this pathway?</h2>
+<p class="muted">All 136 Leiden gene communities are shown, including zero overlaps. Click a community to highlight it and see the overlapping genes on the fixed gene UMAP. Each dot is a gene. This view compares atlas-wide gene clusters, not niche or age-specific detection.</p>
+<p class="muted">Expected overlap and upper-tail hypergeometric tests use all 13,237 genes in the Cranley graph as the background. An asterisk marks q &lt; 0.05 after Benjamini–Hochberg correction across the 136 communities for the selected pathway.</p>
+<p id="feature-community-status" role="status" class="muted"></p>
+<div id="feature-community-results"></div>
+</section>
+<div id="feature-niche-view">
 <section id="pathway-expression" aria-labelledby="expression-title">
 <p class="eyebrow">Cranley · pathway expression</p><h2 id="expression-title">Which pathway genes are expressed here?</h2>
 <p class="muted">Select a niche and age. Use “Keep for comparison” to compare up to four pathways on the same gene map.</p>
@@ -34,7 +47,6 @@
 </div>
 <details id="expression-overview"><summary>Compare expression scores across niches and ages</summary><div id="expression-overview-results"></div></details>
 <p class="muted">Expression score: percentile-like rank AUC on mean normalized expression across spots in this niche, against other measured UMAP genes (50 = no rank shift; values below 50 are lower). Detection means at least one spot had a nonzero measurement. These are descriptive summaries, not significance tests or pathway activity measurements. Assay and sampling differ across ages.</p>
-<p class="muted expression-credit">Gene sets: MSigDB 2026.1.Hs C5 GO BP, subset mapped to the Cranley gene UMAP. © Broad Institute, MIT and Regents of the University of California; CC BY 4.0. Attribution and license details in the repository.</p>
 </section>
 <p class="eyebrow">Cranley · peak-specificity enrichment by PCW</p><h2 id="heat-title"></h2>
 <p class="muted">Every tested result is shown. Teal indicates above-expected overlap, gold below-expected overlap, and 1× is the expected overlap. An asterisk and border mark q &lt; 0.05. Color does not measure expression or pathway activity.</p>
@@ -42,6 +54,8 @@
 <div id="feature-detail" class="detail" aria-live="polite"></div>
 <div class="heat-scroll" tabindex="0" aria-label="Scrollable niche-by-age heatmap"><table id="heatmap"></table></div>
 <p class="muted">GO Biological Process, MSigDB 2026.1.Hs. Tests compare genes with positive peak specificity in each niche with the eligible background for that age. Adjusted q-values use Benjamini–Hochberg within each niche and age. A tested zero is shown as 0×; blanks have no test. PCW = postconception weeks.</p>
+</div>
+<p class="muted expression-credit">Gene sets: MSigDB 2026.1.Hs C5 GO BP, subset mapped to the Cranley gene UMAP. © Broad Institute, MIT and Regents of the University of California; CC BY 4.0. Attribution and license details in the repository.</p>
 </section>
 </main></body>
 </html>
