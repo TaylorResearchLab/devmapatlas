@@ -1,0 +1,72 @@
+/* Shared by the homepage, dataset pages and atlas browsers. */
+.site-header {
+  --header-ink: #172b3b;
+  --header-accent: #155f61;
+  border-top: 4px solid var(--header-accent);
+  color: var(--header-ink);
+  font: 16px/1.55 system-ui, sans-serif;
+}
+.site-header__inner {
+  width: min(1080px, calc(100% - 72px));
+  margin-inline: auto;
+  min-height: 83px;
+  border-bottom: 1px solid var(--header-ink);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+.site-header--home .site-header__inner { min-height: 104px; }
+.site-header__brand {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  color: var(--header-ink);
+  text-decoration: none;
+  font: 500 2.2rem/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.05em;
+}
+.site-header__accent { color: var(--header-accent); }
+.site-header__logo {
+  display: block;
+  width: 53px;
+  height: 53px;
+  object-fit: contain;
+  border-radius: 4px;
+}
+.site-header--home .site-header__logo { width: 80px; height: 80px; }
+.site-header__nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: clamp(12px, 2vw, 24px);
+  row-gap: 4px;
+}
+.site-header__nav a {
+  color: var(--header-ink);
+  font-size: .84rem;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-header__nav a:hover, .site-header__nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.site-header a:focus-visible { outline: 2px solid #a25725; outline-offset: 4px; }
+@media (max-width: 740px) {
+  .site-header__inner { width: calc(100% - 36px); }
+}
+@media (max-width: 600px) {
+  .site-header__inner, .site-header--home .site-header__inner {
+    min-height: 0;
+    padding-block: 10px;
+    flex-wrap: wrap;
+  }
+  .site-header__brand { font-size: 1.75rem; gap: 8px; }
+  .site-header__logo { width: 39px; height: 39px; }
+  .site-header--home .site-header__logo { width: 56px; height: 56px; }
+  .site-header__nav { gap: 4px 14px; }
+  .site-header__nav a { font-size: .78rem; }
+}
