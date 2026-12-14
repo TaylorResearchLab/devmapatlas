@@ -26,10 +26,10 @@
 <section id="results" aria-labelledby="heat-title" hidden>
 <section id="pathway-expression" aria-labelledby="expression-title">
 <p class="eyebrow">Cranley · pathway expression</p><h2 id="expression-title">Which pathway genes are expressed here?</h2>
-<p class="muted">Select a niche and age. Use “Keep for comparison” to compare up to four pathways on the same gene map. The UMAP layout stays fixed; its dots are genes, not tissue spots.</p>
+<p class="muted">Select a niche and age. Use “Keep for comparison” to compare up to four pathways on the same gene map.</p>
 <div class="expression-controls"><label for="expression-position">Niche and age</label> <select id="expression-position"></select> <span id="expression-pins"></span></div>
 <div class="expression-layout">
-<div><canvas id="pathway-map" width="680" height="420" role="img" aria-label="Cranley gene UMAP with selected pathway genes detected in the niche"></canvas><p id="expression-legend" class="muted">Gray: other genes. Dark outlined dots: detected genes shared by selected pathways.</p></div>
+<div><h3 id="pathway-map-title">Gene UMAP: spatial expression across cardiac niches</h3><p id="pathway-map-description" class="muted">Each dot is a gene, not a cell or a tissue spot. The fixed layout groups genes by how similarly their expression varies across niches and developmental stages. Colored dots mark pathway genes detected in the selected niche and age.</p><canvas aria-describedby="pathway-map-description expression-legend" id="pathway-map" width="680" height="420" role="img" aria-label="Cranley gene UMAP with selected pathway genes detected in the niche"></canvas><p id="expression-legend" class="muted">Gray: other genes. Dark outlined dots: detected genes shared by selected pathways.</p></div>
 <div><p id="expression-status" class="muted" role="status"></p><div id="expression-scores"></div><div id="expression-genes"></div></div>
 </div>
 <details id="expression-overview"><summary>Compare expression scores across niches and ages</summary><div id="expression-overview-results"></div></details>
