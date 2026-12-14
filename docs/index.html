@@ -21,21 +21,22 @@
 .entryways{display:flex;flex-wrap:wrap;gap:4px 24px;margin-top:17px}.entryways a{font-size:.88rem;font-weight:680;padding:2px 0}
 #gene-search,.explore-topic{scroll-margin-top:20px}.explore-topic{border-top:1px solid var(--ink);padding:15px 0 18px;display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,2fr);gap:20px}.explore-topic h2{font-size:1.55rem;margin-top:5px}.explore-topic p,.explore-topic li{font-size:.9rem;color:var(--muted)}.explore-topic ul{margin:.4em 0 0;padding-left:1.1em}.explore-topic li+li{margin-top:4px}.topic-content{min-width:0}.module-controls{display:flex;gap:6px;flex-direction:column;margin:10px 0 6px}.module-controls label{font-size:.82rem;font-weight:680}.module-controls select{font:inherit;font-size:.85rem;width:min(100%,360px);padding:6px;background:#fff;color:var(--ink);border:1px solid #839592;border-radius:2px}.gene-members{display:flex;gap:6px 13px;flex-wrap:wrap;padding:7px 0}.gene-members button{font-family:var(--mono)}.gene-members button:focus-visible{outline-offset:2px}.source-note{margin-top:8px}
 @media(max-width:540px){.entryways{gap:4px 16px}.explore-topic{grid-template-columns:1fr;gap:8px}}
+.intro-meta{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap}.page-citation{font-size:.79rem;color:var(--muted)}
 </style>
-<script src="./assets/releases.js" defer></script><script src="./assets/search.js?v=20261213-result" defer></script>
+<script src="./assets/releases.js" defer></script><script src="./assets/search.js?v=20261214-citation" defer></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap bar">
 <a class="brand" href="./" aria-label="DevMap home"><img class="logo" src="./assets/devmap.png" alt="DevMap logo" width="1254" height="1254"><span>Dev<span>Map</span></span></a>
-<nav aria-label="Main navigation"><a href="#resources">Resources</a><a href="#cite">Cite</a><a href="#contribute">Contribute</a></nav>
+<nav aria-label="Main navigation"><a href="#resources">Resources</a><a href="#contribute">Contribute</a></nav>
 </div></header>
 <main id="main">
 <section class="hero" aria-labelledby="intro"><div class="wrap">
-<p class="kicker">An open research resource</p>
+<div class="intro-meta"><p class="kicker">An open research resource</p><p class="page-citation"><strong>Citation:</strong> Taylor Research Lab. <cite>DevMap Atlas</cite>. devmapatlas.org.</p></div>
 <h1 id="intro">Explore the roles genes play in human development</h1>
 <p class="lede">DevMap is a community resource that organizes and harmonizes data from published human developmental atlases. It gives researchers a common way to explore where and when genes are active across tissues and stages, and to interpret those patterns alongside curated evidence about gene function and links to developmental disorders and other diseases. Each view credits and links to the original studies.</p>
 <nav class="entryways" aria-label="Explore DevMap">
-<a href="#gene-search">Find a gene</a><a href="#communities">Explore communities</a><a href="#cell-types">Explore cell types</a><a href="#functions">Explore functions</a>
+<a href="#gene-search">Find a gene</a><a href="#functions">Explore functions</a>
 </nav>
 <div class="explore">
 <form id="gene-search" class="search" role="search">
@@ -48,47 +49,28 @@
 </div>
 </div></section>
 <div class="wrap" aria-label="Explore the atlas">
-<section class="explore-topic" id="communities" aria-labelledby="communities-title">
-<div><span class="section-label">01 · Spatial data</span><h2 id="communities-title">Communities</h2></div>
-<div class="topic-content"><p>Explore spatial groupings by organ or tissue, anatomical region, niche, or other atlas annotation. Where available, DevMap will distinguish author-defined regions from groups computed from expression profiles.</p>
-<p class="source-note">Start with the original study resources:</p>
-<ul><li><a href="https://www.heartcellatlas.org/foetal.html">Developing heart · Cranley et al.</a></li>
-<li><a href="https://hdcaheart.serve.scilifelab.se/web/index.html">Developing heart · Lázár et al.</a></li>
-<li><a href="https://developmental.cellatlas.io/fetal-skin">Prenatal skin · Gopee et al.</a></li></ul></div>
-</section>
-<section class="explore-topic" id="cell-types" aria-labelledby="cell-types-title">
-<div><span class="section-label">02 · Single-cell data</span><h2 id="cell-types-title">Cell types</h2></div>
-<div class="topic-content"><p>Explore cell types and cell states from dissociated single-cell and single-nucleus data, using the source studies’ labels.</p>
-<ul><li><a href="https://hdcaheart.serve.scilifelab.se/web/index.html">Developing heart · Lázár et al.</a></li>
-<li><a href="https://developmental.cellatlas.io/fetal-skin">Prenatal skin · Gopee et al.</a></li></ul></div>
-</section>
 <section class="explore-topic" id="functions" aria-labelledby="functions-title">
-<div><span class="section-label">03 · Gene programs</span><h2 id="functions-title">Functions</h2></div>
+<div><span class="section-label">01 · Gene programs</span><h2 id="functions-title">Functions</h2></div>
 <div class="topic-content"><p>Start with eight literature-curated modules for neural crest development and ciliary processes. Select a module, then choose a gene to see its entry in the released collections.</p>
 <div class="module-controls"><label for="function-module">DevMap-NCC module</label><select id="function-module" aria-describedby="module-count"></select></div>
 <p id="module-count" role="status"></p><div class="gene-members" id="module-members"></div>
-<p class="source-note"><a href="https://doi.org/10.5281/zenodo.24971577">DevMap-NCC v1: module definitions, evidence and citation</a></p>
-<noscript><p>Open the release to browse module membership without JavaScript.</p></noscript></div>
+<noscript><p>Enable JavaScript to browse module membership.</p></noscript></div>
 </section>
 </div>
 <section class="wrap resources" id="resources" aria-labelledby="resources-title">
-<div class="section-head"><span class="section-label" aria-hidden="true">04</span><h2 id="resources-title" class="section-title">Atlases and gene collections</h2></div>
+<div class="section-head"><span class="section-label" aria-hidden="true">02</span><h2 id="resources-title" class="section-title">Released gene collections</h2></div>
 <div class="cards">
 <article class="card"><div><p class="status">Released · Gene collection</p><h3>DevMap-CHD</h3></div>
 <div><p class="description">A registry of genes reported or evaluated in congenital heart defect studies and resources. Each membership links back to its source and definition.</p>
 <p class="facts"><strong>662 genes · 14 source sets</strong> · Release 2026.09.08 · CC0 for derived data</p></div>
-<div class="links"><a href="https://doi.org/10.5281/zenodo.22934496">Release and citation</a><a href="https://github.com/TaylorResearchLab/DevMap-CHD">Methods and code</a></div></article>
+<div class="links"><a href="https://github.com/TaylorResearchLab/DevMap-CHD">Methods and code</a></div></article>
 <article class="card"><div><p class="status">Released · Gene collection</p><h3>DevMap-NCC</h3></div>
 <div><p class="description">Literature-curated gene sets for neural crest development and ciliary processes, with references and definitions for each module.</p>
 <p class="facts"><strong>163 genes · 8 modules</strong> · Version 1 · CC BY 4.0</p></div>
-<div class="links"><a href="https://doi.org/10.5281/zenodo.24971577">Release and citation</a></div></article>
-<article class="card"><div><p class="status state-planned">Browser in preparation</p><h3>Developing Heart Atlas Browser</h3></div>
-<div><p class="description">Compare gene expression by age and anatomical niche across published human heart atlases, with each study’s original labels and sampling visible.</p></div>
-<div class="links"><span class="section-label">Source atlases</span><a href="https://doi.org/10.1038/s41586-026-11125-y">Cranley et al.</a><a href="https://doi.org/10.1038/s41588-025-02352-6">Lázár et al.</a></div></article>
+</article>
 </div></section>
 <div class="wrap info">
-<section id="cite"><h2 class="section-title">Cite the release you used</h2><p>Use the version-specific DOI in the catalogue. Cite the original studies or resources where their evidence supports your work.</p></section>
 <section id="contribute"><h2 class="section-title">Help improve DevMap</h2><p>For DevMap-CHD, <a href="https://github.com/TaylorResearchLab/DevMap-CHD/issues">suggest a correction or source on GitHub</a>. Include a publication or database link and tell us which gene or source set it affects.</p></section>
 </div>
-</main><footer><div class="wrap"><span>DevMap · A community research resource</span><a href="https://zenodo.org/communities/devmap/records">DevMap releases on Zenodo</a></div></footer>
+</main><footer><div class="wrap"><span>DevMap · A community research resource</span></div></footer>
 </body></html>
