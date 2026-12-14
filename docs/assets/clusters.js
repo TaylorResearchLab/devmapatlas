@@ -50,12 +50,13 @@ function genes(){
  visibleGenes=v;copyBtn.disabled=v.length===0;copyStatus.textContent="";
 }
 const isCranley=d.study.startsWith("Cranley");
-let nccResults=null;
-function showNcc(k){
- const data=nccResults.groups[k], wrap=el("div"), explanation=el("p",
-  "DevMap-NCC v1 · one-sided hypergeometric tests against the "+nccResults.n.toLocaleString()+
-  " genes in the Cranley Leiden graph. Benjamini–Hochberg across "+nccResults.tests.toLocaleString()+
-  " community × gene-set tests, separate from MSigDB. Zero overlaps are shown.");
+let nccResults=null, chdResults=null;
+const requestedCollection=new URLSearchParams(location.search).get("collection");
+function showRelease(k, results, label){
+ const data=results.groups[k], wrap=el("div"), explanation=el("p",
+  label+" · one-sided hypergeometric tests against the "+results.n.toLocaleString()+
+  " genes in the Cranley Leiden graph. Benjamini–Hochberg across "+results.tests.toLocaleString()+
+  " community × gene-set tests within this collection, separate from MSigDB. Zero overlaps are shown.");
  explanation.className="muted";wrap.append(explanation);
  const table=el("table");table.className="terms";const header=table.createTHead().insertRow();
  for(const label of ["Gene set","Hits / testable","Expected","Fold","p","q","Overlapping genes"]){const h=el("th",label);h.scope="col";header.append(h)}
@@ -68,7 +69,8 @@ function showNcc(k){
  const clip=el("div");clip.className="clip";clip.append(table);wrap.append(clip);$("terms").replaceChildren(wrap);
 }
 function enrich(){
- if($("collection").value==="cranley-ncc"&&nccResults){showNcc($("group").value);return}
+ if($("collection").value==="cranley-ncc"&&nccResults){showRelease($("group").value,nccResults,"DevMap-NCC v1");return}
+ if($("collection").value==="cranley-chd"&&chdResults){showRelease($("group").value,chdResults,"DevMap-CHD registry");return}
 
  const k=$("collection").value,t=d.groups[$("group").value].terms.filter(x=>!k||x[1]===k).sort((a,b)=>a[5]-b[5]);
  if(!t.length){$("terms").replaceChildren(el("p","No results in this collection."));return}
@@ -83,18 +85,25 @@ function enrich(){
 function select(){
  const k=$("group").value;history.replaceState(null,"","#cluster="+encodeURIComponent(k));map(k);genes();
  const cols=[...new Set(d.groups[k].terms.map(x=>x[1]))];
- const chosen=$("collection").value, hasNcc=!!nccResults?.groups[k];
+ const chosen=$("collection").value, hasNcc=!!nccResults?.groups[k], hasChd=!!chdResults?.groups[k];
  $("collection").replaceChildren(option("",hasNcc?"All MSigDB":"All"),...cols.map(s=>option(s,labels[s]||s)));
  if(hasNcc)$("collection").append(option("cranley-ncc","DevMap-NCC"));
- if(hasNcc&&(chosen==="cranley-ncc"||!cols.length))$("collection").value="cranley-ncc";
+ if(hasChd)$("collection").append(option("cranley-chd","DevMap-CHD"));
+ if(hasChd&&chosen==="cranley-chd")$("collection").value="cranley-chd";
+ else if(hasNcc&&(chosen==="cranley-ncc"||!cols.length))$("collection").value="cranley-ncc";
  else if(cols.includes(chosen))$("collection").value=chosen;
  enrich()
 }
 $("group").onchange=select;$("symbol").oninput=genes;$("collection").onchange=enrich;select();
 
 if(isCranley){
- const script=el("script");
- script.src="./assets/cranley-ncc.js?v=1";
- script.onload=()=>{nccResults=window.DEVMAP_CRANLEY_NCC;select()};
- document.head.append(script);
+ const collections=[
+  ["cranley-ncc","./assets/cranley-ncc.js?v=1",()=>{nccResults=window.DEVMAP_CRANLEY_NCC}],
+  ["cranley-chd","./assets/cranley-chd.js?v=1",()=>{chdResults=window.DEVMAP_CRANLEY_CHD}]
+ ];
+ for(const [key,src,assign] of collections){
+  const script=el("script");script.src=src;
+  script.onload=()=>{assign();select();if(requestedCollection===key){$("collection").value=key;enrich()}};
+  document.head.append(script);
+ }
 }
