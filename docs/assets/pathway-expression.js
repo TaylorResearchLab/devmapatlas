@@ -261,11 +261,10 @@
         ctx.fill();
       }
       const hits=new Set(row.overlap), members=new Set(row.member);
-      draw(Array.from(plot.keys()).filter(i=>!members.has(i)),1.3,'#dce1e6');
-      draw(row.member.filter(i=>!hits.has(i)),2.25,'#646971');
-      // Draw all halos before the hits so nearby hits don't erase one another.
-      draw(row.overlap,7,'#fff');
-      draw(row.overlap,5.3,'#593e91');
+      const dotRadius=1.5;
+      draw(Array.from(plot.keys()).filter(i=>!members.has(i)),dotRadius,'#e1e5ea');
+      draw(row.member.filter(i=>!hits.has(i)),dotRadius,'#e7cf82');
+      draw(row.overlap,dotRadius,'#39205d');
       canvas.setAttribute('aria-label','Gene UMAP of community '+row.id+' with '+row.overlap.length+' overlapping pathway genes highlighted');
     }
     async function render() {
@@ -285,7 +284,7 @@
         canvas.style.width='100%';canvas.style.height='auto';
         canvas.setAttribute('role','img');
         const note=add(left,'div');note.className='key muted';
-        for(const [color,label] of [['#dce1e6','Outside selected community'],['#646971','Selected community, not in pathway'],['#593e91','Pathway hit in selected community']]){
+        for(const [color,label] of [['#e1e5ea','Outside selected community'],['#e7cf82','Selected community, not in pathway'],['#39205d','Pathway hit in selected community']]){
           const item=add(note,'span'), swatch=add(item,'i');
           swatch.style.backgroundColor=color;swatch.style.borderRadius='50%';swatch.setAttribute('aria-hidden','true');
           add(item,'span',label);
