@@ -4,9 +4,10 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Explore Features | DevMap</title>
 <link rel="stylesheet" href="./assets/communities.css">
-<link rel="stylesheet" href="./assets/features.css?v=2">
+<link rel="stylesheet" href="./assets/features.css?v=3">
 <script src="./assets/cranley-feature-results.js?v=2" defer></script>
-<script src="./assets/features.js?v=2" defer></script>
+<script src="./assets/pathway-expression.js?v=1" defer></script>
+<script src="./assets/features.js?v=3" defer></script>
 </head>
 <body>
 <header><div class="wrap bar"><a class="brand" href="./index.html">DevMap</a><nav aria-label="Main"><a href="./communities.html">Communities</a><a href="./datasets.html">Datasets</a><a href="./index.html#gene-search">Find a gene</a><a href="./features.html" aria-current="page">Explore Features</a></nav></div></header>
@@ -14,16 +15,28 @@
 <aside class="citation" aria-label="Source citation"><strong>Citation:</strong> <a href="https://doi.org/10.1038/s41586-026-11125-y">Cranley et al. 2026. <cite>Dynamics of human cardiogenesis and its disruption in trisomy 21</cite>. Nature.</a></aside>
 <p class="eyebrow">DevMap / Explore</p>
 <h1>Explore Features</h1>
-<p class="intro">Find where and when a biological process is represented among niche-enriched genes in the <a href="./cranley.html">Cranley developing heart atlas</a>.</p>
+<p class="intro">Find where and when genes linked to a biological process are expressed in the <a href="./cranley.html">Cranley developing heart atlas</a>.</p>
 <section class="feature-search" aria-labelledby="find-heading">
 <h2 id="find-heading">Find a biological process</h2>
 <form id="feature-search"><label for="feature-query">Process or keyword</label><div class="input-line"><input id="feature-query" type="search" value="EMT" autocomplete="off" maxlength="120"><button type="submit">Search</button></div></form>
 <p class="examples">Try <button type="button" data-query="EMT">EMT</button> or <button type="button" data-query="cohesin">cohesin</button>.</p>
 <p class="muted" id="search-status" role="status"></p>
-<div id="match-picker" hidden><label for="feature-term">Matching GO biological processes</label><select id="feature-term"></select></div>
+<div id="match-picker" hidden><label for="feature-term">Matching GO biological processes</label><select id="feature-term"></select> <button type="button" id="pin-pathway">Keep for comparison</button></div>
 </section>
 <section id="results" aria-labelledby="heat-title" hidden>
-<p class="eyebrow">Cranley · niche enrichment by PCW</p><h2 id="heat-title"></h2>
+<section id="pathway-expression" aria-labelledby="expression-title">
+<p class="eyebrow">Cranley · pathway expression</p><h2 id="expression-title">Which pathway genes are expressed here?</h2>
+<p class="muted">Select a niche and age. Use “Keep for comparison” to compare up to four pathways on the same gene map. The UMAP layout stays fixed; its dots are genes, not tissue spots.</p>
+<div class="expression-controls"><label for="expression-position">Niche and age</label> <select id="expression-position"></select> <span id="expression-pins"></span></div>
+<div class="expression-layout">
+<div><canvas id="pathway-map" width="680" height="420" role="img" aria-label="Cranley gene UMAP with selected pathway genes detected in the niche"></canvas><p id="expression-legend" class="muted">Gray: other genes. Dark outlined dots: detected genes shared by selected pathways.</p></div>
+<div><p id="expression-status" class="muted" role="status"></p><div id="expression-scores"></div><div id="expression-genes"></div></div>
+</div>
+<details id="expression-overview"><summary>Compare expression scores across niches and ages</summary><div id="expression-overview-results"></div></details>
+<p class="muted">Expression score: percentile-like rank AUC on mean normalized expression across spots in this niche, against other measured UMAP genes (50 = no rank shift; values below 50 are lower). Detection means at least one spot had a nonzero measurement. These are descriptive summaries, not significance tests or pathway activity measurements. Assay and sampling differ across ages.</p>
+<p class="muted expression-credit">Gene sets: MSigDB 2026.1.Hs C5 GO BP, subset mapped to the Cranley gene UMAP. © Broad Institute, MIT and Regents of the University of California; CC BY 4.0. Attribution and license details in the repository.</p>
+</section>
+<p class="eyebrow">Cranley · peak-specificity enrichment by PCW</p><h2 id="heat-title"></h2>
 <p class="muted">Every tested result is shown. Teal indicates above-expected overlap, gold below-expected overlap, and 1× is the expected overlap. An asterisk and border mark q &lt; 0.05. Color does not measure expression or pathway activity.</p>
 <div class="key muted"><span><i class="reported"></i> Above expected</span><span><i class="below"></i> Below expected</span><span><i class="significant"></i> * Significant</span><span><i class="untested"></i> Gene set not eligible</span><span><i class="unscored"></i> Niche present, not scored</span><span><i class="absent"></i> Niche not listed</span></div>
 <div id="feature-detail" class="detail" aria-live="polite"></div>

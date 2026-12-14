@@ -15,6 +15,7 @@
   const names = [...new Set(rows.map(r => r[1]))].sort((a,b) => a.localeCompare(b));
   const ages = [...new Set(rows.map(r => r[0]))].sort((a,b) => a-b);
   const terms = Object.keys(index.terms);
+  const expression = window.attachCranleyPathwayExpression?.(index, label);
   const parts = new Map();
   let request = 0;
   function loadPart(slot) {
@@ -72,6 +73,7 @@
   async function render(term) {
     const sequence = ++request;
     byId('heat-title').textContent = label(term);
+    expression?.setTerm(term);
     heatmap.replaceChildren();
     detail.replaceChildren();
     add(detail, 'p', 'Loading scored results…');
@@ -123,6 +125,7 @@
           active = button;
           button.setAttribute('aria-pressed','true');
           detail.replaceChildren();
+          expression?.setPosition(rowId);
           add(detail,'strong',where);
           add(detail,'p',`${overlap} of ${available} eligible genes in this GO set overlapped the ${row[2].toLocaleString()} genes with positive peak specificity in this niche (${row[3].toLocaleString()} genes in the age-specific background). ${fold.toFixed(2)}× enrichment; adjusted q = ${q.toPrecision(5)}${significant ? ' (significant)' : ' (not significant)'}.`);
         });
