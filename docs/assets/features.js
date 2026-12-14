@@ -16,6 +16,7 @@
   const ages = [...new Set(rows.map(r => r[0]))].sort((a,b) => a-b);
   const terms = Object.keys(index.terms);
   const expression = window.attachCranleyPathwayExpression?.(index, label);
+  const communities = window.attachCranleyCommunityFeatures?.(index, label);
   const parts = new Map();
   let request = 0;
   function loadPart(slot) {
@@ -74,6 +75,7 @@
     const sequence = ++request;
     byId('heat-title').textContent = label(term);
     expression?.setTerm(term);
+    communities?.setTerm(term);
     heatmap.replaceChildren();
     detail.replaceChildren();
     add(detail, 'p', 'Loading scored results…');
