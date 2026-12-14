@@ -103,6 +103,7 @@
         add(row,'td',auc===null?'Not scored':auc.toFixed(1));
         visible.forEach(i=>{const current=marks.get(i)||[];current.push(k);marks.set(i,current);});
         const d = add(genes,'details');
+        d.open = k === 0;
         add(d,'summary',label(chosen[k])+': '+visible.length+' detected genes');
         const list = visible.slice().sort((a,b)=>det[b]-det[a]||plot[a][0].localeCompare(plot[b][0]));
         add(d,'p',list.length ? list.map(i=>`${plot[i][0]} (${det[i]}/${spots} spots)`).join(', ') : 'None detected.');
