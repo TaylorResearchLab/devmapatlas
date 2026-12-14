@@ -23,10 +23,31 @@ function near(e){const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*c.width/
  let distance=12*12,best=null;for(const p of plot){const z=(x-p[0])**2+(y-p[1])**2;if(z<distance){best=p;distance=z}}return best}
 c.onclick=e=>{const p=near(e);if(p){$("group").value=p[2];select()}};
 c.onpointermove=e=>{const p=near(e);c.title=p?p[3]+" · C"+p[2]:""};
+const copyBtn=el("button","Copy gene list"), copyStatus=el("span");
+copyBtn.type="button";
+copyBtn.id="copy-genes";
+copyStatus.setAttribute("role","status");
+copyStatus.className="muted";
+$("n").after(copyBtn,document.createTextNode(" "),copyStatus);
+let visibleGenes=[];
+copyBtn.onclick=async()=>{
+ const value=visibleGenes.join("\n");if(!value)return;
+ try{
+  if(!navigator.clipboard?.writeText)throw new Error("Clipboard API unavailable");
+  await navigator.clipboard.writeText(value);
+  copyStatus.textContent="Copied "+visibleGenes.length.toLocaleString()+" gene symbols.";
+ }catch{
+  const field=el("textarea");field.value=value;field.readOnly=true;field.rows=8;
+  field.setAttribute("aria-label","Gene symbols, one per line");
+  copyStatus.replaceChildren(document.createTextNode("Copy the selected symbols below."),field);
+  field.focus();field.select();
+ }
+};
 function genes(){
  const all=d.groups[$("group").value].symbols,q=$("symbol").value.toUpperCase().trim(),v=all.filter(s=>s.includes(q));
  $("n").textContent=v.length.toLocaleString()+" of "+all.length.toLocaleString()+" member genes";
- $("genes").replaceChildren(...v.map(s=>el("span",s)));
+ $("genes").textContent=v.join(", ");
+ visibleGenes=v;copyBtn.disabled=v.length===0;copyStatus.textContent="";
 }
 function enrich(){
  const k=$("collection").value,t=d.groups[$("group").value].terms.filter(x=>!k||x[1]===k).sort((a,b)=>a[5]-b[5]);
