@@ -50,10 +50,10 @@ def skin(h,kind):
           note=f"{x['query']:,} genes in this screen. Published niche weights are continuous; gene overlaps are not measurements of pathway activity."))
     limb=kind=='limb'
     return dict(id='zhang' if limb else 'gopee',organ='Skin',study='Zhang et al. 2024' if limb else 'Gopee et al. 2024',
-      name={'face':'Prenatal skin · Face','abdomen':'Prenatal skin · Abdomen','limb':'Embryonic limb'}[kind],
+      name={'face':'Prenatal skin · Face','abdomen':'Prenatal skin · Abdomen','limb':'Limb skin'}[kind],
       title='A human embryonic limb cell atlas resolved in space and time' if limb else 'A prenatal skin atlas reveals immune regulation of human skin morphogenesis',
       journal='Nature (2024)',doi='10.1038/s41586-023-06806-x' if limb else '10.1038/s41586-024-08002-x',
-      note='Limb sections with projected Gopee microenvironment weights; these are not native Zhang hard labels.' if limb else 'Original continuous niche weights for the two sections at this site, from one specimen.',
+      note='Skin-focused subset of Zhang limb sections with projected Gopee microenvironment weights. This view is not a whole-limb analysis of muscle or cartilage; the weights are not native Zhang hard labels.' if limb else 'Original continuous niche weights for the two sections at this site, from one specimen.',
       mode='weights',sections=sections,niches=scopes,native=kind)
 
 def lazar(paths):
