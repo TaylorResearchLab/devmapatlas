@@ -49,7 +49,27 @@ function genes(){
  $("genes").textContent=v.join(", ");
  visibleGenes=v;copyBtn.disabled=v.length===0;copyStatus.textContent="";
 }
+const isCranley=d.study.startsWith("Cranley");
+let nccResults=null;
+function showNcc(k){
+ const data=nccResults.groups[k], wrap=el("div"), explanation=el("p",
+  "DevMap-NCC v1 · one-sided hypergeometric tests against the "+nccResults.n.toLocaleString()+
+  " genes in the Cranley Leiden graph. Benjamini–Hochberg across "+nccResults.tests.toLocaleString()+
+  " community × gene-set tests, separate from MSigDB. Zero overlaps are shown.");
+ explanation.className="muted";wrap.append(explanation);
+ const table=el("table");table.className="terms";const header=table.createTHead().insertRow();
+ for(const label of ["Gene set","Hits / testable","Expected","Fold","p","q","Overlapping genes"]){const h=el("th",label);h.scope="col";header.append(h)}
+ const body=table.createTBody();
+ for(const t of [...data].sort((a,b)=>(a.q??2)-(b.q??2)||(a.p??2)-(b.p??2)||a.name.localeCompare(b.name))){
+  const row=body.insertRow();for(const v of [t.name,t.hits.length+" / "+t.covered+" ("+t.source+" source)",t.expected.toFixed(2),
+     t.fold===null?"Not tested":t.fold.toFixed(2),t.p===null?"Not tested":t.p.toPrecision(3),
+     t.q===null?"Not tested":t.q.toPrecision(3),t.hits.join(", ")||"None"])row.insertCell().textContent=v;
+ }
+ const clip=el("div");clip.className="clip";clip.append(table);wrap.append(clip);$("terms").replaceChildren(wrap);
+}
 function enrich(){
+ if($("collection").value==="cranley-ncc"&&nccResults){showNcc($("group").value);return}
+
  const k=$("collection").value,t=d.groups[$("group").value].terms.filter(x=>!k||x[1]===k).sort((a,b)=>a[5]-b[5]);
  if(!t.length){$("terms").replaceChildren(el("p","No results in this collection."));return}
  const tab=el("table");tab.className="terms";const head=tab.createTHead().insertRow();
@@ -63,6 +83,18 @@ function enrich(){
 function select(){
  const k=$("group").value;history.replaceState(null,"","#cluster="+encodeURIComponent(k));map(k);genes();
  const cols=[...new Set(d.groups[k].terms.map(x=>x[1]))];
- $("collection").replaceChildren(option("","All"),...cols.map(s=>option(s,labels[s]||s)));enrich()
+ const chosen=$("collection").value, hasNcc=!!nccResults?.groups[k];
+ $("collection").replaceChildren(option("",hasNcc?"All MSigDB":"All"),...cols.map(s=>option(s,labels[s]||s)));
+ if(hasNcc)$("collection").append(option("cranley-ncc","DevMap-NCC"));
+ if(hasNcc&&(chosen==="cranley-ncc"||!cols.length))$("collection").value="cranley-ncc";
+ else if(cols.includes(chosen))$("collection").value=chosen;
+ enrich()
 }
 $("group").onchange=select;$("symbol").oninput=genes;$("collection").onchange=enrich;select();
+
+if(isCranley){
+ const script=el("script");
+ script.src="./assets/cranley-ncc.js?v=1";
+ script.onload=()=>{nccResults=window.DEVMAP_CRANLEY_NCC;select()};
+ document.head.append(script);
+}
