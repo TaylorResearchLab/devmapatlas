@@ -5,6 +5,17 @@
 <title>Explore Features | DevMap</title>
 <link rel="stylesheet" href="./assets/communities.css">
 <link rel="stylesheet" href="./assets/features.css?v=3">
+<style>
+#feature-view-switch{gap:10px;margin:0 0 16px}
+#feature-view-switch button{background:var(--view-color);color:#fff;border:2px solid var(--view-color);border-radius:6px;min-height:44px;padding:6px 14px;font-weight:700}
+#feature-by-niche{--view-color:#116b68}
+#feature-by-community{--view-color:#593e91}
+#feature-view-switch button:hover{filter:brightness(.88)}
+#feature-view-switch button[aria-pressed="true"]{box-shadow:inset 0 0 0 2px #fff}
+#feature-view-switch button::after{content:"";display:inline-block;width:9px;height:5px;border-left:2px solid transparent;border-bottom:2px solid transparent;margin:0 1px 3px 9px;transform:rotate(-45deg)}
+#feature-view-switch button[aria-pressed="true"]::after{border-color:currentColor}
+#feature-view-switch button:focus-visible{outline:2px solid #171e32;outline-offset:3px}
+</style>
 <script src="./assets/cranley-feature-results.js?v=2" defer></script>
 <script src="./assets/pathway-expression.js?v=3" defer></script>
 <script src="./assets/features.js?v=4" defer></script>
@@ -24,7 +35,7 @@
 <div id="match-picker" hidden><label for="feature-term">Matching GO biological processes</label><select id="feature-term"></select> <button type="button" id="pin-pathway">Keep for comparison</button></div>
 </section>
 <section id="results" aria-label="Feature search results" hidden>
-<div class="expression-controls" role="group" aria-label="Explore the feature by">
+<div id="feature-view-switch" class="expression-controls" role="group" aria-label="Explore the feature by">
 <button id="feature-by-niche" type="button" aria-pressed="true">By niche</button>
 <button id="feature-by-community" type="button" aria-pressed="false">By community</button>
 </div>
