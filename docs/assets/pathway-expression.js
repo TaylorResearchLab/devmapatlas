@@ -106,6 +106,35 @@
         d.open = k === 0;
         add(d,'summary',label(chosen[k])+': '+visible.length+' detected genes');
         const list = visible.slice().sort((a,b)=>det[b]-det[a]||plot[a][0].localeCompare(plot[b][0]));
+        if (list.length) {
+          const copy = add(d,'button','Copy gene list');
+          copy.type = 'button';
+          copy.setAttribute('aria-label','Copy gene list for '+label(chosen[k]));
+          const feedback = add(d,'span');
+          feedback.setAttribute('role','status');
+          let manual;
+          const symbols = list.map(i=>plot[i][0]).join('\n');
+          copy.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(symbols);
+              if (manual) manual.hidden = true;
+              feedback.textContent = ` Copied ${list.length} gene ${list.length === 1 ? 'symbol' : 'symbols'}.`;
+            } catch {
+              if (!d.isConnected) return;
+              if (!manual) {
+                manual = add(d,'textarea');
+                manual.readOnly = true;
+                manual.rows = 5;
+                manual.value = symbols;
+                manual.setAttribute('aria-label','Gene symbols to copy');
+              }
+              manual.hidden = false;
+              feedback.textContent = ' Clipboard access blocked. Press ⌘C or Ctrl+C to copy the selected symbols.';
+              manual.focus();
+              manual.select();
+            }
+          };
+        }
         add(d,'p',list.length ? list.map(i=>`${plot[i][0]} (${det[i]}/${spots} spots)`).join(', ') : 'None detected.');
       });
       ctx.beginPath(); ctx.fillStyle='#d1dbe1';
