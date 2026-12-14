@@ -62,6 +62,22 @@ RETURN DISTINCT input.symbol AS atlas_symbol, input.community AS community,
        toString(coalesce(r.evidence_id, r.pmid, '')) AS evidence_ref,
        neighbor.CUI AS neighbor_cui, code.SAB AS neighbor_sab, code.CODE AS neighbor_code;
 """.replace("TARGET_SABS", json.dumps(sabs))
+frontier = """WHERE size(candidates) = 1
+WITH DISTINCT candidates[0][1] AS seed_cui
+MATCH (gene:Concept {CUI: seed_cui})-[]-(bridge:Concept)-[:CODE]-(bridge_code:Code)
+WHERE bridge <> gene AND bridge.CUI IS NOT NULL
+  AND bridge_code.SAB IN TARGET_SABS
+WITH bridge, collect(DISTINCT bridge_code.SAB) AS bridge_sabs
+MATCH (bridge)-[r]-(neighbor:Concept)-[:CODE]-(code:Code)
+WHERE bridge <> neighbor AND neighbor.CUI IS NOT NULL
+  AND (code.SAB = 'HGNC' OR ('HGNC' IN bridge_sabs AND code.SAB IN TARGET_SABS))
+RETURN DISTINCT bridge.CUI AS bridge_cui,
+       startNode(r).CUI AS subject_cui, type(r) AS predicate,
+       endNode(r).CUI AS object_cui, coalesce(r.SAB, '') AS edge_sab,
+       toString(coalesce(r.evidence_id, r.pmid, '')) AS evidence_ref,
+       neighbor.CUI AS neighbor_cui, code.SAB AS neighbor_sab, code.CODE AS neighbor_code;
+""".replace("TARGET_SABS", json.dumps(sabs))
 (a.out / "seed-mapping.cypher").write_text(base + mapping, encoding="utf-8")
 (a.out / "one-hop.cypher").write_text(base + edges, encoding="utf-8")
+(a.out / "second-hop.cypher").write_text(base + frontier, encoding="utf-8")
 print(f"{len(seeds)} seed symbols; target Code.SAB: {', '.join(sabs)}")
