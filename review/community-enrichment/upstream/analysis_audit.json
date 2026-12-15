@@ -1,0 +1,193 @@
+{
+  "input_sha256": {
+    "spots.tsv": "f528f556072dec66d2118c175be27667782c759089c664de8530e0232e2439a1",
+    "features.tsv": "e379511b3c096cd09662c7b8210e323be89e60adf97851cb8e2cc8f66cd79419",
+    "publisher_lognormalized_features_by_spots.mtx": "72199e716b732e00f40f460c713454af9b95c997b248cafea5c215ece0d06933"
+  },
+  "gmt_sha256": "53b9b506bf3be87700cbb3cbbbb7a6faa847fbe62e65421541b14a2b763bab6b",
+  "seed": 20261205,
+  "permutations": 5000,
+  "gsea_weight": 1.0,
+  "software": {
+    "python": "3.11.15",
+    "numpy": "2.4.3",
+    "pandas": "2.3.3",
+    "scipy": "1.17.1",
+    "gseapy": "1.1.11"
+  },
+  "contrasts": {
+    "node0_vs_other_GV": {
+      "full_pos": 13,
+      "full_neg": 80,
+      "common_pos": 13,
+      "common_neg": 45,
+      "state": "SUPPORTED",
+      "strata": [
+        {
+          "group": 2,
+          "full_pos": 4,
+          "full_neg": 43,
+          "trim_pos": 4,
+          "trim_neg": 17,
+          "shared_after_trim": true
+        },
+        {
+          "group": 4,
+          "full_pos": 9,
+          "full_neg": 37,
+          "trim_pos": 9,
+          "trim_neg": 28,
+          "shared_after_trim": true
+        }
+      ],
+      "full": {
+        "n_genes": 13257,
+        "n_tied_scores": 3,
+        "residual_df": 88,
+        "arm_residual_sum_squares": 9.187167540262559
+      },
+      "common_support": {
+        "n_genes": 12368,
+        "n_tied_scores": 6,
+        "residual_df": 53,
+        "arm_residual_sum_squares": 8.499553126473367
+      }
+    },
+    "node1_vs_other_GV": {
+      "full_pos": 12,
+      "full_neg": 80,
+      "common_pos": 12,
+      "common_neg": 39,
+      "state": "SUPPORTED",
+      "strata": [
+        {
+          "group": 2,
+          "full_pos": 7,
+          "full_neg": 43,
+          "trim_pos": 7,
+          "trim_neg": 29,
+          "shared_after_trim": true
+        },
+        {
+          "group": 4,
+          "full_pos": 5,
+          "full_neg": 37,
+          "trim_pos": 5,
+          "trim_neg": 10,
+          "shared_after_trim": true
+        }
+      ],
+      "full": {
+        "n_genes": 13290,
+        "n_tied_scores": 0,
+        "residual_df": 87,
+        "arm_residual_sum_squares": 9.117338684119344
+      },
+      "common_support": {
+        "n_genes": 12792,
+        "n_tied_scores": 9,
+        "residual_df": 46,
+        "arm_residual_sum_squares": 7.649747526560939
+      }
+    },
+    "node2_vs_other_GV": {
+      "full_pos": 8,
+      "full_neg": 80,
+      "common_pos": 8,
+      "common_neg": 8,
+      "state": "SUPPORTED",
+      "strata": [
+        {
+          "group": 2,
+          "full_pos": 3,
+          "full_neg": 43,
+          "trim_pos": 3,
+          "trim_neg": 3,
+          "shared_after_trim": true
+        },
+        {
+          "group": 4,
+          "full_pos": 5,
+          "full_neg": 37,
+          "trim_pos": 5,
+          "trim_neg": 5,
+          "shared_after_trim": true
+        }
+      ],
+      "full": {
+        "n_genes": 13180,
+        "n_tied_scores": 2,
+        "residual_df": 83,
+        "arm_residual_sum_squares": 6.392641457791906
+      },
+      "common_support": {
+        "n_genes": 10349,
+        "n_tied_scores": 365,
+        "residual_df": 11,
+        "arm_residual_sum_squares": 3.9624199822927126
+      }
+    },
+    "node0_vs_nodes1and2": {
+      "full_pos": 13,
+      "full_neg": 20,
+      "common_pos": 11,
+      "common_neg": 7,
+      "state": "SUPPORTED",
+      "strata": [
+        {
+          "group": 2,
+          "full_pos": 4,
+          "full_neg": 10,
+          "trim_pos": 3,
+          "trim_neg": 1,
+          "shared_after_trim": true
+        },
+        {
+          "group": 4,
+          "full_pos": 9,
+          "full_neg": 10,
+          "trim_pos": 8,
+          "trim_neg": 6,
+          "shared_after_trim": true
+        }
+      ],
+      "full": {
+        "n_genes": 11899,
+        "n_tied_scores": 39,
+        "residual_df": 28,
+        "arm_residual_sum_squares": 4.753633031984365
+      },
+      "common_support": {
+        "n_genes": 10078,
+        "n_tied_scores": 355,
+        "residual_df": 13,
+        "arm_residual_sum_squares": 3.53731798333819
+      }
+    },
+    "node1_vs_node2": {
+      "full_pos": 12,
+      "full_neg": 8,
+      "common_pos": 4,
+      "common_neg": 8,
+      "state": "INSUFFICIENT_COMMON_SUPPORT",
+      "strata": [
+        {
+          "group": 2,
+          "full_pos": 7,
+          "full_neg": 3,
+          "trim_pos": 1,
+          "trim_neg": 3,
+          "shared_after_trim": true
+        },
+        {
+          "group": 4,
+          "full_pos": 5,
+          "full_neg": 5,
+          "trim_pos": 3,
+          "trim_neg": 5,
+          "shared_after_trim": true
+        }
+      ]
+    }
+  }
+}
