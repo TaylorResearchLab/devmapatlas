@@ -109,7 +109,7 @@
     const host = $("gene-atlas-overview");
     host.replaceChildren();
     add(host,"h2","Detection across DevMap");
-    add(host,"p","Each cell shows the median share of spots detecting "+symbol+" across indexed groups for one dataset and age. Select a cell to see its niches or spatial annotations.");
+    add(host,"p","Each cell shows the median share of spots detecting "+symbol+" across indexed groups for one dataset and age. Select a cell to open its niche links and spot counts.");
     const scroller = add(host,"div");
     scroller.className = "profile-scroll globe-scroll";
     scroller.tabIndex = 0;
@@ -125,13 +125,20 @@
     legend.className = "overview-note";
     const focus = add(host,"div");
     focus.className = "overview-detail";
+    focus.id = "atlas-age-detail";
+    focus.setAttribute("aria-label","Selected age and atlas");
     function renderDetail(key, stage, rows, control) {
       for (const item of table.querySelectorAll("button")) item.setAttribute("aria-pressed",String(item === control));
       focus.replaceChildren();
-      add(focus,"h3",stage+" · "+studyNames[key]);
+      const heading = add(focus,"h3",stage+(stage.includes("w")?"":" PCW")+" · "+studyNames[key]);
+      heading.tabIndex = -1;
       add(focus,"p",methodologies[key]);
       const sorted = rows.slice().sort((a,b) =>
         (b.count/b.spots)-(a.count/a.spots) || b.spots-a.spots || a.niche.localeCompare(b.niche));
+      const highest = sorted[0];
+      const destination = add(focus,"p");
+      destination.className = "overview-destination";
+      link(destination,"Open "+studyNames[key]+": "+highest.niche,atlasLink(key,highest));
       const first = add(focus,"ul");
       for (const row of sorted.slice(0,6)) renderNiche(first,key,row);
       if (sorted.length > 6) {
@@ -140,6 +147,8 @@
         const rest = add(more,"ul");
         for (const row of sorted.slice(6)) renderNiche(rest,key,row);
       }
+      heading.focus({preventScroll:true});
+      heading.scrollIntoView({block:"nearest"});
     }
     for (const [key,,tissue] of atlasViews) {
       const row = add(body,"tr");
@@ -167,6 +176,7 @@
         const button = add(cell,"button",pct(m)+(mixed?"†":""));
         button.type = "button";
         button.setAttribute("aria-pressed","false");
+        button.setAttribute("aria-controls","atlas-age-detail");
         button.setAttribute("aria-label",tissue+", "+studyNames[key]+", "+stage+
           ": "+pct(m)+" median detection, "+rows.length+" measured groups"+
           (mixed?", some detection despite zero median":""));
@@ -389,9 +399,12 @@
     for (const row of rows) renderNiche(all, key, row);
   }
 
+  function atlasLink(key,{screen,niche}) {
+    return "./"+key+".html#"+new URLSearchParams({age:screen,niche,gene:symbol});
+  }
   function renderNiche(list, key, {age,screen,niche,count,spots}) {
     const row = add(list, "li");
-    link(row, niche, "./" + key + ".html#" + new URLSearchParams({age:screen,niche,gene:symbol}));
+    link(row, niche, atlasLink(key,{screen,niche}));
     add(row, "small", age + " · " + count + "/" + spots + " spots (" + (100*count/spots).toFixed(1) + "%)" +
       (count === 0 ? " · Not detected" : "") + (spots < 10 ? " · Fewer than 10 spots" : ""));
   }
