@@ -190,7 +190,7 @@
         button.addEventListener("click",() => renderDetail(key,stage,rows,button));
       }
     }
-    add(host,"p","These are descriptive detection rates, not expression intensity or specificity. Assays and indexed groups differ by study; compare with care.");
+    add(host,"p","A spot counts as detected when it has a nonzero count for this gene.");
   }
 
   const atlasStatus = new Map();
