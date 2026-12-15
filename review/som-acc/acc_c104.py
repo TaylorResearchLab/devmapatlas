@@ -29,12 +29,15 @@ def adjacency(side):
     return [(u, v) for u in range(side**2) for v in (u+1, u+side)
             if v < side**2 and (v == u+side or u//side == v//side)]
 
-def group(prototypes, counts, side=8, minimum=5, quantile=.25):
+def group(prototypes, counts, side=8, minimum=5, quantile=.25, protected=()):
     if prototypes.ndim != 2 or len(prototypes) != side**2 or len(counts) != side**2:
         raise ValueError("Prototype and occupancy dimensions do not match the grid")
     if not np.isfinite(prototypes).all() or np.any(counts < 0) or minimum < 1 or not 0 <= quantile <= 1:
         raise ValueError("Invalid prototypes, occupancy, or merge parameters")
     edges = [(u,v) for u,v in adjacency(side) if min(counts[u],counts[v]) > 0]
+    protected = frozenset(protected)
+    if any(i not in range(side**2) or counts[i] == 0 for i in protected):
+        raise ValueError("Protected tiles must be occupied")
     dist = cdist(prototypes,prototypes)
     threshold = float(np.quantile([dist[u,v] for u,v in edges],quantile)) if edges else 0.
     groups = {int(i):(int(i),) for i in np.flatnonzero(counts)}
@@ -45,7 +48,7 @@ def group(prototypes, counts, side=8, minimum=5, quantile=.25):
         candidates = set()
         for u,v in edges:
             a,b = sorted((owner[u],owner[v]))
-            if a != b and min(totals[a],totals[b]) < minimum:
+            if a != b and a not in protected and b not in protected and min(totals[a],totals[b]) < minimum:
                 candidates.add((a,b))
         scored = [(float(dist[np.ix_(groups[a],groups[b])].max()), a,b) for a,b in candidates]
         if not scored:
