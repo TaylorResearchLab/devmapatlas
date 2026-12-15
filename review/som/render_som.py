@@ -57,7 +57,7 @@ h1{{line-height:1.15}}a{{color:#155f61}}.layout{{display:grid;grid-template-colu
 <nav class="gene-links" aria-label="Heart community views"><a href="./communities.html#som">Communities</a><a href="./cranley-communities.html">Leiden / gene UMAP</a></nav>
 </section>
 <div class="layout">
-<section class="gene-panel"><h2>SOM grid</h2><p>Each tile shows a node ID and its spot count. Select a node to see its spots and atlas anatomy labels.</p><div class="grid">{buttons}</div></section>
+<section class="gene-panel"><h2>SOM grid</h2><p><a href="#som-enrichment">Scroll down for enrichment results</a></p><p>Each tile shows a node ID and its spot count. Select a node to see its spots and atlas anatomy labels.</p><div class="grid">{buttons}</div></section>
 <section class="gene-panel"><h2>Tissue coordinates</h2><svg viewBox="0 0 360 360" role="img" aria-label="C104 spots; selected SOM node highlighted in purple">{dots}</svg><p id="detail" aria-live="polite">Select a node.</p></section>
 </div>
 <section class="gene-panel" id="som-enrichment" aria-labelledby="som-enrichment-title">
