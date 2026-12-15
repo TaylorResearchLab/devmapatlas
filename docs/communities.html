@@ -1,20 +1,64 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Communities | DevMap</title><link rel="stylesheet" href="./assets/communities.css">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communities | DevMap</title>
+<link rel="stylesheet" href="./assets/communities.css">
 <link rel="stylesheet" href="./assets/site-header.css">
+<link rel="stylesheet" href="./assets/gene-profile.css?v=2">
+<style>
+.community-nav .gene-panel h3{margin:.7rem 0 .2rem}
+.community-nav .method{color:var(--muted);font-size:.9rem}
+.community-nav .directory{list-style:none;padding:0;margin:.7rem 0 .15rem}
+.community-nav .directory li{margin:0;padding:.48rem 0;border-top:1px solid var(--rule)}
+.community-nav .directory a{font-weight:600}
+.community-nav .directory small{display:block;color:var(--muted);font-size:.82rem}
+.community-nav .section-jumps{margin:.9rem 0}
+</style></head><body>
 <header class="site-header"><div class="site-header__inner">
 <a class="site-header__brand" href="./" aria-label="DevMap home"><img class="site-header__logo" src="./assets/devmap.png" alt="" width="80" height="80"><span>Dev<span class="site-header__accent">Map</span></span></a>
 <nav class="site-header__nav" aria-label="Main navigation"><a href="./communities.html" aria-current="page">Communities</a><a href="./datasets.html">Datasets</a><a href="./features.html">Explore Features</a><a href="./index.html#gene-search">Find a gene</a><a href="./index.html#resources">Resources</a><a href="./index.html#contribute">Contribute</a></nav>
 </div></header>
-<main class="wrap"><p class="eyebrow">DevMap / Explore</p><aside class="citation"><strong>Citation:</strong> Taylor Research Lab. <cite>DevMap Atlas</cite>. devmapatlas.org.</aside>
-<h1>Gene communities</h1><p>Explore groups of genes with similar expression profiles. Each analysis has a gene UMAP, community membership and enrichment. Tissue niches are in <a href="./datasets.html">Datasets</a>.</p>
-<section id="by-region" aria-labelledby="region-heading"><h2 id="region-heading">Explore by region</h2>
-<p>Open an existing community map by anatomy. The heart view spans the whole sampled heart atlas.</p>
-<ul class="directory"><li><a href="cranley-communities.html">Heart · whole-atlas UMAP</a></li>
-<li><a href="gopee-face-communities.html">Face · 10 PCW</a></li>
-<li><a href="gopee-abdomen-communities.html">Abdomen · 10 PCW</a></li>
-<li><a href="zhang-communities.html">Limb skin · four sampled ages</a></li></ul></section>
-<section id="by-dataset" aria-labelledby="dataset-heading"><h2 id="dataset-heading">Explore by dataset</h2>
-<ul class="directory"><li><a href="cranley-communities.html">Cranley et al. 2026 · Developing human heart</a></li>
-<li><a href="gopee-face-communities.html">Gopee et al. 2024 · Prenatal skin · Face</a></li>
-<li><a href="gopee-abdomen-communities.html">Gopee et al. 2024 · Prenatal skin · Abdomen</a></li>
-<li><a href="zhang-communities.html">Zhang et al. 2024 · Limb skin</a></li></ul></section>
-</main></html>
+<main class="wrap profile community-nav" id="main">
+<div class="profile-grid">
+<div>
+<section class="gene-panel" aria-labelledby="intro">
+<p class="eyebrow">DevMap / Explore</p>
+<h1 id="intro">Communities</h1>
+<p>Browse groups of genes with related niche profiles or groups of tissue spots with similar expression. Explore the original atlas annotations under <a href="./datasets.html">Datasets</a>.</p>
+<nav class="gene-links section-jumps" aria-label="Community views"><a href="#leiden">Leiden / gene UMAP</a><a href="#som">Spatial SOM</a><a href="#by-dataset">By dataset</a></nav>
+<aside class="citation"><strong>Citation:</strong> Taylor Research Lab. <cite>DevMap Atlas</cite>. devmapatlas.org.</aside>
+</section>
+</div>
+<div class="community-sections">
+<div id="by-region">
+<section class="gene-panel" id="leiden" aria-labelledby="leiden-title">
+<p class="eyebrow">Explore by region · Genes</p>
+<h2 id="leiden-title">Leiden / gene UMAP</h2>
+<p class="method">Each dot is a gene. Browse gene communities, their members and functional enrichment.</p>
+<ul class="directory">
+<li><a href="./cranley-communities.html">Developing heart</a><small>Cranley · whole-atlas gene UMAP</small></li>
+<li><a href="./gopee-face-communities.html">Prenatal face skin</a><small>Gopee · 10 PCW</small></li>
+<li><a href="./gopee-abdomen-communities.html">Prenatal abdomen skin</a><small>Gopee · 10 PCW</small></li>
+<li><a href="./zhang-communities.html">Embryonic limb skin</a><small>Zhang · four sampled ages</small></li>
+</ul>
+</section>
+<section class="gene-panel" id="som" aria-labelledby="som-title">
+<p class="eyebrow">Explore by region · Tissue spots</p>
+<h2 id="som-title">Spatial SOM</h2>
+<p class="method">Select a self-organizing map node to see its tissue spots and anatomical labels.</p>
+<ul class="directory">
+<li><a href="./cranley-som.html">Developing heart · C104</a><small>Cranley · 4 PCW · 8 × 8 map</small></li>
+</ul>
+</section>
+</div>
+<section class="gene-panel" id="by-dataset" aria-labelledby="dataset-heading">
+<h2 id="dataset-heading">Explore by dataset</h2>
+<ul class="directory">
+<li><strong>Cranley et al. 2026 · Developing human heart</strong><div class="gene-links"><a href="./cranley-communities.html">Leiden / gene UMAP</a><a href="./cranley-som.html">Spatial SOM</a></div></li>
+<li><a href="./gopee-face-communities.html">Gopee et al. 2024 · Prenatal skin · Face</a></li>
+<li><a href="./gopee-abdomen-communities.html">Gopee et al. 2024 · Prenatal skin · Abdomen</a></li>
+<li><a href="./zhang-communities.html">Zhang et al. 2024 · Limb skin subset</a></li>
+</ul>
+</section>
+</div>
+</div>
+</main></body></html>
