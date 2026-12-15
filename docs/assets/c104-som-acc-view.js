@@ -47,7 +47,7 @@
     if(picker.value!=="grouped"){restore();return;}
     hint.hidden=false;hint.textContent="Loading grouped nodes…";
     try{
-      ready=ready??fetch("./assets/c104-som-acc.json").then(r=>{
+      ready=ready??fetch("./assets/c104-som-acc.json?v=q80").then(r=>{
         if(!r.ok)throw Error("Missing ACC grouping");
         return r.json();
       }).catch(err=>{ready=null;throw err;});
@@ -72,7 +72,7 @@
         }
       }
       enrichment.hidden=true;jump.hidden=true;
-      hint.textContent=merged.length+" groups combine neighboring tiles. Select either tile to highlight their combined spots. Switch to Original 8 × 8 for the archived node enrichment.";
+      hint.textContent=merged.length+" groups combine neighboring SOM tiles (80th-percentile distance cutoff). Select either tile to highlight the combined spots, which can lie in separate parts of the section. Switch to Original 8 × 8 for the archived node enrichment.";
       const selected=groups.get(Number(tiles.find(t=>t.getAttribute("aria-pressed")==="true")?.dataset.node));
       mark(selected?.tiles.length>1?selected:merged[0]??data.groups[0]);
     }catch{
