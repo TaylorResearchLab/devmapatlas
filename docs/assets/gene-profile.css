@@ -19,3 +19,23 @@
 .profile th{background:#eef2ef}
 .profile a:focus-visible,.profile button:focus-visible,.profile input:focus-visible{outline:2px solid #a25725;outline-offset:3px}
 .profile .source{font-size:.88rem;color:var(--muted)}
+.profile .atlas-panel summary{cursor:pointer;margin:.75rem 0 .35rem;font-weight:650;color:var(--teal)}
+.profile{max-width:1120px}
+.profile-grid{display:grid;grid-template-columns:minmax(230px,.85fr) minmax(0,1.65fr);gap:20px;align-items:start}
+.profile .gene-panel{border:1px solid var(--rule);padding:16px 18px;margin:0 0 13px;border-radius:3px;background:#ffffff38}
+.profile .citation{float:none;margin:0 0 .7rem}
+.profile .gene-links{display:flex;flex-wrap:wrap;gap:.35rem .8rem;margin:.65rem 0}
+.profile #profile-annotations h2{font:650 .92rem system-ui;margin-top:1rem}
+.profile #profile-annotations ul{padding-left:1.15rem;margin:.35rem 0}
+.profile .atlas-table th:first-child{width:33%}
+.profile .atlas-table tbody th{background:none;font-weight:600}
+.profile .atlas-table small{font-size:.82rem;display:block;color:var(--muted);margin:.08rem 0 .2rem}
+.profile .atlas-table td>p{margin:0;color:var(--muted);font-size:.85rem}
+.profile .atlas-table ul{list-style:none;margin:.6rem 0;padding:0}
+.profile .atlas-table li{margin:.35rem 0}
+@media(max-width:750px){
+  .profile-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+  .profile-left{display:contents}
+  .profile #profile-context{grid-row:3}
+  .profile .gene-panel{padding:13px 12px}
+}

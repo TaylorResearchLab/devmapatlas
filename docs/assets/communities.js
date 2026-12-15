@@ -9,6 +9,8 @@ function table(headers,rows){
  const wrap=el("div");wrap.className="clip";wrap.append(t);return wrap
 }
 const initial=new URLSearchParams(location.hash.slice(1));
+const requestedGene=initial.get("gene");
+const focusGene=requestedGene && /^[A-Za-z0-9][A-Za-z0-9._@-]{0,44}$/.test(requestedGene) ? requestedGene : null;
 const unique=a=>[...new Set(a)];
 const ages=unique(d.niches.map(n=>n.age)).sort((a,b)=>parseFloat(a)-parseFloat(b));
 const defaultAge=d.id==="cranley"&&ages.includes("5 PCW")?"5 PCW":ages[0];
@@ -39,7 +41,15 @@ function render(restoreFocus=null){
  const names=unique(scopes.map(n=>n.name)).sort((a,b)=>a.localeCompare(b));
  const target=scopes.find(n=>n.name===name)||scopes.find(n=>n.name===names[0]);name=target.name;
  if(!target.sections.includes(section))section=target.sections[0];
- history.replaceState(null,"","#"+new URLSearchParams({age,niche:name,section}).toString());
+ const fragment=new URLSearchParams({age,niche:name,section});
+ if(focusGene)fragment.set("gene",focusGene);
+ history.replaceState(null,"","#"+fragment.toString());
+ if(focusGene){
+  const context=note("Opened from the gene profile for ");
+  const a=el("a",focusGene);a.href="./gene.html?"+new URLSearchParams({gene:focusGene});
+  context.append(a,document.createTextNode(". This atlas view does not show a gene-expression overlay."));
+  dest.append(context);
+ }
  const picks={};
  picks.age=picker("Developmental age",ages,age,v=>{age=v;section=null;render("age")});
  picks.niche=picker(d.mode==="annotation"?"Spatial annotation":"Niche",names,name,v=>{name=v;section=null;render("niche")});

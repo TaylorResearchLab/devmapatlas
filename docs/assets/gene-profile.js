@@ -31,7 +31,7 @@
     status.textContent = "The gene catalog could not load. Reload this page to try again.";
     return;
   }
-  const {genes, communities, sources} = catalog;
+  const {genes, communities} = catalog;
   const symbols = new Set([...Object.keys(genes), ...Object.keys(communities), ...Object.keys(releases)]);
   const folded = new Map();
   for (const symbol of symbols) {
@@ -55,37 +55,59 @@
   }
   $("gene-title").textContent = symbol;
   document.title = symbol + " | DevMap";
-  const [hgnc, name, , entrez] = genes[symbol] || [];
+  const [hgnc, name, ensembl, entrez] = genes[symbol] || [];
   const identity = $("gene-identity");
-  if (name) identity.append(document.createTextNode(name + " · "));
-  if (hgnc) link(identity, hgnc, "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/" + hgnc);
-  else identity.append(document.createTextNode("Symbol as reported in a published DevMap view."));
-  if (entrez) {
-    identity.append(document.createTextNode(" · "));
-    link(identity, "NCBI Gene", "https://www.ncbi.nlm.nih.gov/gene/" + entrez);
+  identity.textContent = name || "Symbol as reported in a published DevMap view.";
+  const identifiers = $("gene-identifiers");
+  const functional = $("function-links");
+  if (hgnc) link(identifiers, hgnc, "https://www.genenames.org/data/gene-symbol-report/#!/hgnc_id/" + hgnc);
+  if (ensembl) link(identifiers, "Ensembl", "https://www.ensembl.org/Homo_sapiens/Gene/Summary?g=" + encodeURIComponent(ensembl));
+  if (ensembl && hgnc) link(identifiers, "GENCODE · UCSC", "https://genome.ucsc.edu/cgi-bin/hgTracks?" +
+    new URLSearchParams({db:"hg38",knownGene:"pack",singleSearch:"knownCanonical",position:symbol}));
+  if (entrez) link(identifiers, "NCBI Gene", "https://www.ncbi.nlm.nih.gov/gene/" + entrez);
+  if (hgnc === "HGNC:6188") {
+    link(identifiers, "OMIM:601920", "https://omim.org/entry/601920");
+    link(functional, "Reactome · JAG1", "https://www.reactome.org/content/detail/R-HSA-157098");
+    link(functional, "STRING · JAG1", "https://string-db.org/network/9606.ENSP00000254958");
+    link(functional, "ClinGen · JAG1", "https://search.clinicalgenome.org/kb/genes/JAG1");
   }
   if (original !== symbol && location.protocol !== "file:") {
     history.replaceState(null, "", "./gene.html?" + new URLSearchParams({gene:symbol}));
   }
   $("profile-content").hidden = false;
+  $("profile-context").hidden = false;
 
-  const records = communities[symbol] || [];
-  const datasets = $("profile-datasets");
-  if (records.length) {
-    const list = add(datasets, "ul");
-    for (const [source, community] of records) {
-      const [tissue, study, path] = sources[source];
-      const row = add(list, "li", tissue + " · " + study + " · ");
-      link(row, "Community " + community, "./" + path + "#cluster=" + encodeURIComponent(community));
+  const atlasViews = [
+    ["cranley", "Cranley et al. 2026", "Developing heart"],
+    ["lazar", "Lázár & Mauron et al. 2025", "Developing heart"],
+    ["leshem", "Leshem et al. 2026", "Outflow tract and valves"],
+    ["gopee-face", "Gopee et al. 2024", "Prenatal face skin"],
+    ["gopee-abdomen", "Gopee et al. 2024", "Prenatal abdomen skin"],
+    ["zhang", "Zhang et al. 2024", "Embryonic limb skin"]
+  ];
+  const atlasStatus = new Map();
+  const atlasPanels = new Map();
+  for (const [key, study, tissue] of atlasViews) {
+    const row = add($("atlas-coverage"), "tr");
+    const title = add(row, "th");
+    title.scope = "row";
+    link(title, study, "./" + key + ".html");
+    add(title, "small", tissue);
+    const cell = add(row, "td");
+    atlasStatus.set(key, add(cell, "p", key === "lazar" || (!ensembl && key !== "cranley")
+      ? "Gene-by-niche detection not yet indexed" : "Checking coverage…"));
+    if (key !== "lazar") {
+      const panel = add(cell, "div");
+      panel.hidden = true;
+      panel.className = "atlas-panel";
+      atlasPanels.set(key, panel);
     }
-    add(datasets, "p", "Community membership reflects a shared gene profile. It does not mean expression is restricted to that tissue.");
-  } else {
-    add(datasets, "p", "No community assignment is indexed for this gene. This does not establish that the gene is absent from a dataset.");
   }
 
   const annotations = $("profile-annotations");
   const release = releases[symbol];
   if (release?.hgnc || release?.ncc?.length) {
+    add(annotations, "h2", "DevMap memberships");
     const list = add(annotations, "ul");
     if (release.hgnc) {
       const row = add(list, "li");
@@ -104,8 +126,9 @@
   const expression = $("expression-evidence");
   const germline = $("germline");
   const diseaseExpression = $("disease-expression");
-  const inCranley = records.some(([source]) => sources[source][2] === "cranley-communities.html");
   if (hgnc === "HGNC:6188") {
+    add($("gene-summary"), "p", "JAG1 encodes Jagged-1, a ligand that activates Notch signaling in neighboring cells. This signaling helps coordinate cell fate during development.");
+    cite($("gene-summary"), "NCBI Gene · curated RefSeq summary", "https://www.ncbi.nlm.nih.gov/gene/182");
     add(expression, "p", "Human embryo in situ studies detected JAG1 in the distal cardiac outflow tract, pulmonary artery, and other major vessels, as well as several noncardiac structures.");
     cite(expression, "Jones, Clement-Jones & Wilson · Journal of Medical Genetics (2000)", "https://pubmed.ncbi.nlm.nih.gov/10978356/");
     add(expression, "p", "Adult reference tissue profiles are available through the Human Protein Atlas. Pediatric reference expression is not yet indexed in DevMap.");
@@ -115,33 +138,11 @@
     add(diseaseExpression, "p", "In breast cancer, tumor JAG1 expression has been associated with bone metastasis; experimental models support a role in the bone microenvironment. This is tumor-expression evidence, not inherited susceptibility.");
     cite(diseaseExpression, "Sethi et al. · Cancer Cell (2011)", "https://pubmed.ncbi.nlm.nih.gov/21295524/");
   } else {
-    add(expression, "p", inCranley
-      ? "Prenatal heart data are available below. Pediatric and adult expression are not yet indexed for this gene."
-      : "No tissue-by-age measurements are indexed for this gene on this page. Missing coverage is not evidence of absent expression.");
+    add($("gene-summary"), "p", "No functional summary has been curated for this gene in DevMap.");
+    add(expression, "p", "Pediatric and adult expression are not yet indexed for this gene. See Where in DevMap? for atlas measurements.");
     add(germline, "p", "No germline gene–disease evidence has been curated for this profile.");
     add(diseaseExpression, "p", "No disease-associated expression evidence has been curated for this profile.");
   }
-  if (inCranley) {
-    const block = $("cranley-expression");
-    block.hidden = false;
-    cite(block, "Cranley et al. · Nature (2026)", "https://doi.org/10.1038/s41586-026-11125-y");
-    const button = add(block, "button", "Load detection by niche and PCW");
-    button.type = "button";
-    button.addEventListener("click", async () => {
-      button.disabled = true;
-      const note = $("cranley-status");
-      note.textContent = "Loading prenatal heart data…";
-      try {
-        const count = await showCranley(symbol);
-        note.textContent = count ? "PCW = postconceptional weeks." : "No scored niche rows were found for this gene.";
-        button.textContent = count ? "Detection data loaded" : "No niche rows found";
-      } catch {
-        note.textContent = "The measurement files could not load. Please try again.";
-        button.disabled = false;
-      }
-    });
-  }
-
   const banks = new Map();
   function unpack(encoded) {
     const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
@@ -165,10 +166,63 @@
     return banks.get(key);
   }
 
-  async function showCranley(gene) {
+  const methodologies = {
+    cranley: "Author-assigned Visium niches. Coverage is limited to the existing Cranley detection export.",
+    leshem: "Author-assigned spatial annotations, section D1 only. These are not anatomical niche labels.",
+    "gopee-face": "Gopee microenvironments, one specimen. Counts use spots where the leading author weight was more than 1.25 times the next highest.",
+    "gopee-abdomen": "Gopee microenvironments, one specimen. Counts use spots where the leading author weight was more than 1.25 times the next highest.",
+    zhang: "Limb skin only. Gopee microenvironments projected onto Zhang sections, not native Zhang niche labels. Counts use spots where the leading weight was more than 1.25 times the next highest."
+  };
+  await Promise.all(atlasViews.filter(([key]) => key === "cranley" || (key !== "lazar" && ensembl))
+    .map(async ([key, study, tissue]) => {
+      const note = atlasStatus.get(key);
+      try {
+        const rows = key === "cranley" ? await cranleyRows(symbol) : await annotationRows(key, ensembl);
+        if (rows === null) {
+          note.textContent = "Not assayed in the indexed sections (no matching Ensembl feature)";
+        } else if (rows.length) {
+          const detected = rows.filter(row => row.count > 0).length;
+          note.textContent = detected
+            ? "Detected in " + detected + " of " + rows.length + " indexed groups"
+            : "Measured but not detected in " + rows.length + " indexed groups";
+          renderAtlas(key, rows);
+        } else {
+          note.textContent = "Gene-by-niche detection not yet indexed for this gene";
+        }
+      } catch {
+        note.textContent = "Measurements couldn’t load. Reload this page to try again.";
+      }
+    }));
+
+  async function annotationRows(key, id) {
+    await new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "./assets/location-detection-" + key + ".js";
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.append(s);
+    });
+    const encoded = window.devmapLocationData[key];
+    delete window.devmapLocationData[key];
+    const {features, groups} = await unpack(encoded);
+    const index = features.indexOf(id);
+    if (index < 0) return null;
+    const rows = [];
+    for (const [age, screen, niche, values] of groups) {
+      const data = atob(values);
+      if (data.length !== features.length * 4) throw new Error("Invalid location counts");
+      const offset = index * 4, u16 = i => data.charCodeAt(i) | data.charCodeAt(i+1) << 8;
+      const count = u16(offset), spots = u16(offset+2);
+      if (count > spots) throw new Error("Invalid location count");
+      if (spots) rows.push({age, screen, niche, count, spots});
+    }
+    return rows;
+  }
+
+  async function cranleyRows(gene) {
     const plot = await bundle("plot");
     const position = plot.findIndex(([symbol]) => symbol === gene);
-    if (position < 0) return 0;
+    if (position < 0) return [];
     const {grid} = window.cranleyFeatureIndex;
     const ages = [...new Set(grid.map(([age]) => age))].sort((a,b) => a-b);
     const measurements = await Promise.all(ages.map(age => bundle("age-" + age)));
@@ -181,22 +235,34 @@
         if (data.length !== 2 * plot.length) throw new Error("Unexpected number of genes");
         const count = data.charCodeAt(position * 2) | (data.charCodeAt(position * 2 + 1) << 8);
         if (count === 65535) continue;
-        if (count > spots) throw new Error("Detected count exceeds spot count");
-        rows.push({age, niche, count, spots});
+        if (count > spots || spots < 1) throw new Error("Invalid detection count");
+        rows.push({age:age+" PCW", screen:age+" PCW", niche, count, spots});
       }
     });
-    if (!rows.length) return 0;
-    rows.sort((a,b) => a.age - b.age || a.niche.localeCompare(b.niche));
-    const table = add($("cranley-table"), "table");
-    add(table, "caption", gene + " detection in spatial spots");
-    const header = add(add(table, "thead"), "tr");
-    for (const text of ["Age", "Niche", "Detected / measured", "Detected"]) add(header, "th", text).scope = "col";
-    const body = add(table, "tbody");
-    for (const {age,niche,count,spots} of rows) {
-      const row = add(body, "tr");
-      for (const value of [age + " PCW", niche, count + " / " + spots,
-        (100 * count / spots).toFixed(1) + "%" + (spots < 10 ? " (fewer than 10 spots)" : "")]) add(row, "td", value);
+    return rows.sort((a,b) => parseInt(a.age,10) - parseInt(b.age,10) || a.niche.localeCompare(b.niche));
+  }
+
+  function renderAtlas(key, rows) {
+    const host = atlasPanels.get(key);
+    host.hidden = false;
+    const overview = rows.filter(row => row.count > 0 && row.spots >= 10)
+      .sort((a,b) => b.count / b.spots - a.count / a.spots || b.spots - a.spots).slice(0, 3);
+    if (overview.length) {
+      const list = add(host, "ul");
+      for (const row of overview) renderNiche(list, key, row);
     }
-    return rows.length;
+    const details = add(host, "details");
+    add(details, "summary", "All measured groups (" + rows.length + ")");
+    details.open = !overview.length;
+    add(details, "p", methodologies[key]);
+    const all = add(details, "ul");
+    for (const row of rows) renderNiche(all, key, row);
+  }
+
+  function renderNiche(list, key, {age,screen,niche,count,spots}) {
+    const row = add(list, "li");
+    link(row, niche, "./" + key + ".html#" + new URLSearchParams({age:screen,niche,gene:symbol}));
+    add(row, "small", age + " · " + count + "/" + spots + " spots (" + (100*count/spots).toFixed(1) + "%)" +
+      (count === 0 ? " · Not detected" : "") + (spots < 10 ? " · Fewer than 10 spots" : ""));
   }
 })();

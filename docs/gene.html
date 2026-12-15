@@ -6,11 +6,11 @@
 <title>Gene profile | DevMap</title>
 <link rel="stylesheet" href="./assets/communities.css">
 <link rel="stylesheet" href="./assets/site-header.css">
-<link rel="stylesheet" href="./assets/gene-profile.css">
+<link rel="stylesheet" href="./assets/gene-profile.css?v=2">
 <script src="./assets/releases.js" defer></script>
 <script src="./assets/gene-catalog.js" defer></script>
 <script src="./assets/cranley-feature-results.js" defer></script>
-<script src="./assets/gene-profile.js?v=1" defer></script>
+<script src="./assets/gene-profile.js?v=2" defer></script>
 </head>
 <body>
 <header class="site-header"><div class="site-header__inner">
@@ -18,30 +18,41 @@
 <nav class="site-header__nav" aria-label="Main navigation"><a href="./communities.html">Communities</a><a href="./datasets.html">Datasets</a><a href="./features.html">Explore Features</a><a href="./index.html#gene-search">Find a gene</a><a href="./index.html#resources">Resources</a><a href="./index.html#contribute">Contribute</a></nav>
 </div></header>
 <main class="wrap profile" id="main">
-  <p class="eyebrow">Gene profile</p>
-  <h1 id="gene-title">Find a gene</h1>
-  <p id="gene-identity"></p>
-  <form role="search" action="./gene.html" method="get">
-    <label for="profile-query">Find another gene</label>
-    <div class="profile-search"><input id="profile-query" name="gene" type="search" placeholder="Gene symbol or HGNC ID" required maxlength="45" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div>
-  </form>
-  <p id="profile-message" role="status"></p>
-  <noscript>Enable JavaScript to display gene profiles.</noscript>
+  <div class="profile-grid">
+  <div class="profile-left">
+    <div class="gene-panel">
+      <p class="eyebrow">Gene profile</p>
+      <h1 id="gene-title">Find a gene</h1>
+      <p id="gene-identity"></p>
+      <nav id="gene-identifiers" class="gene-links" aria-label="Gene identifiers"></nav>
+      <div id="profile-annotations" aria-label="DevMap memberships"></div>
+      <form role="search" action="./gene.html" method="get">
+        <label for="profile-query">Find another gene</label>
+        <div class="profile-search"><input id="profile-query" name="gene" type="search" placeholder="Gene symbol or HGNC ID" required maxlength="45" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div>
+      </form>
+      <p id="profile-message" role="status"></p>
+      <noscript>Enable JavaScript to display gene profiles.</noscript>
+    </div>
+    <div id="profile-context" hidden>
+      <section class="gene-panel"><h2>Gene summary</h2><div id="gene-summary"></div><nav id="function-links" class="gene-links" aria-label="Function and interaction resources"></nav></section>
+      <section class="gene-panel"><h2>Expression by tissue and age</h2><div id="expression-evidence"></div></section>
+      <section class="gene-panel"><h2>Germline disease evidence</h2><div id="germline"></div></section>
+      <section class="gene-panel"><h2>Disease-associated expression</h2><div id="disease-expression"></div></section>
+    </div>
+  </div>
   <div id="profile-content" hidden>
-    <section>
-      <h2>Expression by tissue and age</h2>
-      <div id="expression-evidence"></div>
-      <div id="cranley-expression" hidden>
-        <h3>Prenatal heart · Cranley et al. 2026</h3>
-        <p>Detection is the share of spatial spots with a nonzero count. It is not expression level, cell-type specificity, or pathway activity.</p>
-        <p id="cranley-status" role="status"></p>
-        <div id="cranley-table" class="profile-scroll"></div>
+    <section id="where-in-devmap" class="gene-panel" aria-labelledby="location-title">
+      <aside class="citation"><strong>Citation:</strong> Taylor Research Lab. <cite>DevMap Atlas</cite>.</aside>
+      <h2 id="location-title">Where in the atlas?</h2>
+      <p>Detection means a nonzero count in a spot. It does not measure expression level or specificity. PCW means postconceptional weeks.</p>
+      <div class="profile-scroll">
+        <table class="atlas-table">
+          <thead><tr><th scope="col">Atlas</th><th scope="col">Niches or spatial annotations</th></tr></thead>
+          <tbody id="atlas-coverage"></tbody>
+        </table>
       </div>
     </section>
-    <section><h2>Datasets</h2><div id="profile-datasets"></div></section>
-    <section><h2>Annotations</h2><div id="profile-annotations"></div></section>
-    <section><h2>Germline disease evidence</h2><div id="germline"></div></section>
-    <section><h2>Disease-associated expression</h2><div id="disease-expression"></div></section>
+  </div>
   </div>
 </main>
 <footer class="wrap">DevMap Atlas · A community research resource</footer>

@@ -28,14 +28,31 @@ const {chromium} = require("playwright");
     }
 
     const jag = await search("JAG1","JAG1",true);
-    assert.match(await jag.locator("#gene-identity").innerText(),/HGNC:6188/);
+    assert.match(await jag.locator("#gene-identifiers").innerText(),/HGNC:6188/);
+    assert.match(await jag.locator("#gene-identifiers").innerText(),/OMIM:601920/);
     assert.match(await jag.locator("#germline").innerText(),/Alagille syndrome/);
-    assert.match(await jag.locator("#profile-datasets").innerText(),/Cranley/);
-    await jag.getByRole("button",{name:"Load detection by niche and PCW"}).click();
-    await jag.getByRole("table",{name:"JAG1 detection in spatial spots"}).waitFor();
-    const ages = await jag.locator("#cranley-table tbody td:first-child").allTextContents();
-    assert.deepEqual([...new Set(ages)],["4 PCW","5 PCW","7 PCW","13 PCW","16 PCW"]);
-    assert.equal(await jag.locator("#cranley-table tbody tr").count()>20,true);
+    assert.equal(await jag.locator("#atlas-coverage > tr").count(),6);
+    await jag.getByText("Detected in 86 of 86 indexed groups", {exact:true}).waitFor();
+    for (const [study, tissue, niche, value] of [
+      ["Leshem", "Outflow tract and valves", "Mesenchymal_clust9", "284/438"],
+      ["Gopee", "Prenatal face skin", "Epidermal", "17/32"],
+      ["Gopee", "Prenatal abdomen skin", "Epidermal", "23/67"],
+      ["Zhang", "Embryonic limb skin", "Early neurovascular", "27/132"]
+    ]) {
+      const row = jag.locator("#atlas-coverage > tr").filter({hasText:study}).filter({hasText:tissue});
+      await row.locator("li").filter({hasText:niche}).filter({hasText:value}).first().waitFor();
+    }
+    const cranley = jag.locator("#atlas-coverage > tr").filter({hasText:"Cranley"});
+    await cranley.getByText("All measured groups (86)", {exact:true}).click();
+    const all = cranley.locator("details");
+    assert.match(await all.innerText(),/4 PCW/);
+    assert.match(await all.innerText(),/16 PCW/);
+    const niche = all.getByRole("link",{name:"Great vessel",exact:true}).first();
+    const href = await niche.getAttribute("href");
+    assert.match(href,/cranley.html#age=4\+PCW&niche=Great\+vessel&gene=JAG1/);
+    await niche.click();
+    assert.equal(await jag.getByRole("combobox",{name:"Niche",exact:true}).inputValue(),"Great vessel");
+    assert.match(jag.url(),/gene=JAG1/);
     await jag.close();
 
     const hgnc = await search("hgnc:6188","JAG1");
