@@ -96,6 +96,7 @@
   };
   const studyNames = {cranley:"Cranley",lazar:"Lázár & Mauron",leshem:"Leshem",
     "gopee-face":"Gopee","gopee-abdomen":"Gopee",zhang:"Zhang"};
+  const stageLabel = stage => stage.includes("w") ? stage : stage+" PCW";
   function stageKey(row) {
     const age = row.age.trim().replace(/\s*PCW$/i,"");
     const limb = {"5.6":"5w6d","6.2":"6w2d","7.0":"7","7w0d":"7","8.1":"8w1d"};
@@ -121,7 +122,7 @@
     table.className = "gene-detection-grid";
     const head = add(add(table,"thead"),"tr");
     add(head,"th","Tissue / atlas").scope = "col";
-    for (const stage of stages) add(head,"th",stage).scope = "col";
+    for (const stage of stages) add(head,"th",stageLabel(stage)).scope = "col";
     const body = add(table,"tbody");
     const legend = add(host,"p","Age is in postconceptional weeks (w = weeks, d = days). Darker = higher detection; 0% is a measured median. † = some spots detected despite a zero median. — = age not represented; other labels describe missing data.");
     legend.className = "overview-note";
@@ -132,7 +133,7 @@
     function renderDetail(key, stage, rows, control) {
       for (const item of table.querySelectorAll("button")) item.setAttribute("aria-pressed",String(item === control));
       focus.replaceChildren();
-      const heading = add(focus,"h3",stage+(stage.includes("w")?"":" PCW")+" · "+studyNames[key]);
+      const heading = add(focus,"h3",stageLabel(stage)+" · "+studyNames[key]);
       heading.tabIndex = -1;
       add(focus,"p",methodologies[key]);
       const sorted = rows.slice().sort((a,b) =>
@@ -179,7 +180,7 @@
         button.type = "button";
         button.setAttribute("aria-pressed","false");
         button.setAttribute("aria-controls","atlas-age-detail");
-        button.setAttribute("aria-label",tissue+", "+studyNames[key]+", "+stage+
+        button.setAttribute("aria-label",tissue+", "+studyNames[key]+", "+stageLabel(stage)+
           ": "+pct(m)+" median detection, "+rows.length+" measured groups"+
           (mixed?", some detection despite zero median":""));
         button.style.backgroundColor = m === 0 ? "#e9eeed" :
