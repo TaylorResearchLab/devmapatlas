@@ -1,0 +1,21 @@
+[hidden]{display:none!important}
+.profile{max-width:900px;padding:26px 0 48px}
+.profile h1{font:500 clamp(2.45rem,8vw,4rem)/1.02 Georgia,serif;margin:.22em 0 .12em;overflow-wrap:anywhere}
+.profile h2,.profile h3{font-family:Georgia,serif;font-weight:500}
+.profile h2{margin:0 0 .45em;font-size:1.55rem}
+.profile h3{margin:1em 0 .4em}
+.profile p{max-width:76ch;margin:.5em 0}
+.profile section{border-top:1px solid var(--rule);padding:17px 0;margin-top:9px}
+.profile form{margin:1.25rem 0}
+.profile label{display:block;margin-bottom:.3em;font-weight:650}
+.profile-search{display:flex;gap:.35rem;width:min(100%,28rem)}
+.profile-search input{min-width:0;flex:1}
+.profile button,.profile input{font:inherit;padding:.42rem .62rem}
+.profile button{background:var(--teal);color:#fff;border:1px solid var(--teal);border-radius:2px;cursor:pointer}
+.profile-scroll{overflow:auto}
+.profile table{border-collapse:collapse;width:100%;font-size:.9rem}
+.profile caption{text-align:left;margin:.5rem 0;font-weight:650}
+.profile th,.profile td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid var(--rule);vertical-align:top}
+.profile th{background:#eef2ef}
+.profile a:focus-visible,.profile button:focus-visible,.profile input:focus-visible{outline:2px solid #a25725;outline-offset:3px}
+.profile .source{font-size:.88rem;color:var(--muted)}

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gene profile | DevMap</title>
+<link rel="stylesheet" href="./assets/communities.css">
+<link rel="stylesheet" href="./assets/site-header.css">
+<link rel="stylesheet" href="./assets/gene-profile.css">
+<script src="./assets/releases.js" defer></script>
+<script src="./assets/gene-catalog.js" defer></script>
+<script src="./assets/cranley-feature-results.js" defer></script>
+<script src="./assets/gene-profile.js?v=1" defer></script>
+</head>
+<body>
+<header class="site-header"><div class="site-header__inner">
+<a class="site-header__brand" href="./" aria-label="DevMap home"><img class="site-header__logo" src="./assets/devmap.png" alt="" width="80" height="80"><span>Dev<span class="site-header__accent">Map</span></span></a>
+<nav class="site-header__nav" aria-label="Main navigation"><a href="./communities.html">Communities</a><a href="./datasets.html">Datasets</a><a href="./features.html">Explore Features</a><a href="./index.html#gene-search">Find a gene</a><a href="./index.html#resources">Resources</a><a href="./index.html#contribute">Contribute</a></nav>
+</div></header>
+<main class="wrap profile" id="main">
+  <p class="eyebrow">Gene profile</p>
+  <h1 id="gene-title">Find a gene</h1>
+  <p id="gene-identity"></p>
+  <form role="search" action="./gene.html" method="get">
+    <label for="profile-query">Find another gene</label>
+    <div class="profile-search"><input id="profile-query" name="gene" type="search" placeholder="Gene symbol or HGNC ID" required maxlength="45" autocomplete="off" spellcheck="false"><button type="submit">Search</button></div>
+  </form>
+  <p id="profile-message" role="status"></p>
+  <noscript>Enable JavaScript to display gene profiles.</noscript>
+  <div id="profile-content" hidden>
+    <section>
+      <h2>Expression by tissue and age</h2>
+      <div id="expression-evidence"></div>
+      <div id="cranley-expression" hidden>
+        <h3>Prenatal heart · Cranley et al. 2026</h3>
+        <p>Detection is the share of spatial spots with a nonzero count. It is not expression level, cell-type specificity, or pathway activity.</p>
+        <p id="cranley-status" role="status"></p>
+        <div id="cranley-table" class="profile-scroll"></div>
+      </div>
+    </section>
+    <section><h2>Datasets</h2><div id="profile-datasets"></div></section>
+    <section><h2>Annotations</h2><div id="profile-annotations"></div></section>
+    <section><h2>Germline disease evidence</h2><div id="germline"></div></section>
+    <section><h2>Disease-associated expression</h2><div id="disease-expression"></div></section>
+  </div>
+</main>
+<footer class="wrap">DevMap Atlas · A community research resource</footer>
+</body></html>
