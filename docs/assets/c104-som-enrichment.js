@@ -31,9 +31,11 @@
         const all=data.groups[contrast.value+"__"+variant.value], query=filter.value.trim().toLowerCase();
         const rows=all.filter(r=>r[0].replaceAll("_"," ").toLowerCase().includes(query));
         el(result,"p",rows.length+" matching pathways · "+rows.filter(r=>r[2]<.05).length+" with FDR q < 0.05");
+        const key=el(result,"p","The leading-edge fraction is the number of genes driving the enrichment score out of the pathway genes in the ranked list. All contrasts compare spots within one heart section.");
+        key.className="muted";
         const scroller=el(result,"div");scroller.className="profile-scroll";
         const table=el(scroller,"table");table.className="terms";
-        const headers=el(el(table,"thead"),"tr");for(const label of ["Reactome pathway","NES","FDR q","Leading edge"])el(headers,"th",label).scope="col";
+        const headers=el(el(table,"thead"),"tr");for(const label of ["Reactome pathway","NES","FDR q","Leading-edge fraction"])el(headers,"th",label).scope="col";
         const body=el(table,"tbody");
         for(const [term,nes,qval,tag] of rows.slice(0,limit)){
           const row=el(body,"tr");
