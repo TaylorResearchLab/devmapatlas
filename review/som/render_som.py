@@ -45,6 +45,7 @@ def render(src, header):
 <style>
 
 h1{{line-height:1.15}}a{{color:#155f61}}.layout{{display:grid;grid-template-columns:1fr 1fr;gap:24px}}.grid{{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}}button{{font:inherit;cursor:pointer}}.grid button{{background:rgba(39,145,136,var(--shade));border:1px solid #aab7b3;color:#182d3b;min-height:44px;padding:0}}small{{display:block;font-size:.73em}}.grid button[aria-pressed=true]{{outline:2px solid #5e2c83;outline-offset:-2px;background:#e5d4f5}}svg{{max-width:100%;max-height:420px;display:block;border:1px solid #aab7b3}}circle{{fill:#aebdbb}}circle.active{{fill:#5e2c83}}#detail{{min-height:1.5em}}@media(max-width:680px){{.layout{{grid-template-columns:1fr}}}}
+.profile .grid button.som-merged-tile{{background:var(--group-color);border:2px solid #405963}}.som-group-id{{display:block;font-size:.69em;font-weight:700}}
 </style>
 <body>{header}
 <main class="wrap profile">
@@ -57,7 +58,7 @@ h1{{line-height:1.15}}a{{color:#155f61}}.layout{{display:grid;grid-template-colu
 <nav class="gene-links" aria-label="Heart community views"><a href="./communities.html#som">Communities</a><a href="./cranley-communities.html">Leiden / gene UMAP</a></nav>
 </section>
 <div class="layout">
-<section class="gene-panel"><h2>SOM grid</h2><p><a href="#som-enrichment">Scroll down for enrichment results</a></p><p>Each tile shows a node ID and its spot count. Select a node to see its spots and atlas anatomy labels.</p><div class="grid">{buttons}</div></section>
+<section class="gene-panel"><h2>SOM grid</h2><label for="som-view">Map view </label><select id="som-view"><option value="original">Original 8 × 8</option><option value="grouped">Grouped (ACC)</option></select><p id="som-group-note" hidden role="status"></p><p id="som-enrichment-jump"><a href="#som-enrichment">Scroll down for enrichment results</a></p><p>Each tile shows a node ID and its spot count. Select a node to see its spots and atlas anatomy labels.</p><div class="grid">{buttons}</div></section>
 <section class="gene-panel"><h2>Tissue coordinates</h2><svg viewBox="0 0 360 360" role="img" aria-label="C104 spots; selected SOM node highlighted in purple">{dots}</svg><p id="detail" aria-live="polite">Select a node.</p></section>
 </div>
 <section class="gene-panel" id="som-enrichment" aria-labelledby="som-enrichment-title">
@@ -82,7 +83,7 @@ for(const button of buttons)button.addEventListener('click',()=>{{
   const n=labels.reduce((s,[,v])=>s+v,0);
   document.querySelector('#detail').textContent=n?('Node '+selected+' · '+n+' spots · '+labels.map(([l,v])=>l+': '+v).join('; ')):('Node '+selected+' · no assigned spots');
 }});
-</script><script src="./assets/c104-som-enrichment.js?v=2" defer></script></body></html>
+</script><script src="./assets/c104-som-enrichment.js?v=2" defer></script><script src="./assets/c104-som-acc-view.js" defer></script></body></html>
 """
 
 if __name__ == "__main__":
