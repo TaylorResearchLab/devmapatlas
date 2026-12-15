@@ -127,13 +127,13 @@
     const tissueHeader = add(units,"th","Tissue / atlas");
     tissueHeader.scope = "col";
     tissueHeader.rowSpan = 2;
-    const ageHeader = add(units,"th","PCW");
+    const ageHeader = add(units,"th","Developmental age");
     ageHeader.scope = "colgroup";
     ageHeader.colSpan = stages.length;
     const head = add(thead,"tr");
     for (const stage of stages) add(head,"th",stage).scope = "col";
     const body = add(table,"tbody");
-    const legend = add(host,"p","Age is in postconceptional weeks (w = weeks, d = days). A spot counts as detected when it has a nonzero count for this gene. Darker = higher detection; 0% is a measured median. † = some spots detected despite a zero median. — = age not represented; other labels describe missing data.");
+    const legend = add(host,"p","Whole numbers are postconceptional weeks (PCW); w = weeks, d = days. A spot counts as detected when it has a nonzero count for this gene. Darker = higher detection; 0% is a measured median. † = some spots detected despite a zero median. — = age not represented; other labels describe missing data.");
     legend.className = "overview-note";
     const focus = add(host,"div");
     focus.className = "overview-detail";
