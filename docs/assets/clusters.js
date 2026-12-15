@@ -73,7 +73,7 @@ function enrich(){
  if($("collection").value==="cranley-chd"&&chdResults){showRelease($("group").value,chdResults,"DevMap-CHD registry");return}
 
  const k=$("collection").value,t=d.groups[$("group").value].terms.filter(x=>!k||x[1]===k).sort((a,b)=>a[5]-b[5]);
- if(!t.length){$("terms").replaceChildren(el("p","No results in this collection."));return}
+ if(!t.length){$("terms").replaceChildren(el("p",k?"No results in this collection.":"No MSigDB results for this community."));return}
  const tab=el("table");tab.className="terms";const head=tab.createTHead().insertRow();
  for(const v of ["Term","Collection","Hits","Fold","q"]){const h=el("th",v);h.scope="col";head.append(h)}
  const body=tab.createTBody();
@@ -86,11 +86,11 @@ function select(){
  const k=$("group").value;history.replaceState(null,"","#cluster="+encodeURIComponent(k));map(k);genes();
  const cols=[...new Set(d.groups[k].terms.map(x=>x[1]))];
  const chosen=$("collection").value, hasNcc=!!nccResults?.groups[k], hasChd=!!chdResults?.groups[k];
- $("collection").replaceChildren(option("",hasNcc?"All MSigDB":"All"),...cols.map(s=>option(s,labels[s]||s)));
+ $("collection").replaceChildren(option("","MSigDB (all collections)"),...cols.map(s=>option(s,labels[s]||s)));
  if(hasNcc)$("collection").append(option("cranley-ncc","DevMap-NCC"));
  if(hasChd)$("collection").append(option("cranley-chd","DevMap-CHD"));
  if(hasChd&&chosen==="cranley-chd")$("collection").value="cranley-chd";
- else if(hasNcc&&(chosen==="cranley-ncc"||!cols.length))$("collection").value="cranley-ncc";
+ else if(hasNcc&&chosen==="cranley-ncc")$("collection").value="cranley-ncc";
  else if(cols.includes(chosen))$("collection").value=chosen;
  enrich()
 }
