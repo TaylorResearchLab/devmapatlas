@@ -12,7 +12,20 @@
 <script src="./assets/releases.js" defer></script>
 <script src="./assets/gene-catalog.js" defer></script>
 <script src="./assets/cranley-feature-results.js" defer></script>
-<script src="./assets/gene-profile.js?v=3" defer></script>
+<script src="./assets/gene-profile.js?v=4" defer></script>
+<style>
+.profile .globe-scroll{max-width:100%}
+.profile .gene-detection-grid{width:100%;min-width:640px;font-size:.78rem}
+.profile .gene-detection-grid th,.profile .gene-detection-grid td{padding:.22rem;text-align:center;vertical-align:middle}
+.profile .gene-detection-grid th:first-child{position:sticky;left:0;z-index:1;min-width:108px;text-align:left;background:#f4f5ef}
+.profile .gene-detection-grid small{display:block;font-weight:400;color:var(--muted)}
+.profile .gene-detection-grid button{padding:.32em .25em;width:100%;min-width:2.9em;border:1px solid #b7cfca;font-size:.76rem;white-space:nowrap}
+.profile .gene-detection-grid button[aria-pressed=true]{outline:2px solid var(--ink);outline-offset:-2px}
+.overview-na,.overview-note{color:var(--muted);font-size:.78rem}
+.overview-detail ul{margin:.45rem 0;padding-left:1.15rem}
+.overview-detail li small{display:block;color:var(--muted)}
+#gene-section-details summary,.overview-detail summary{cursor:pointer;color:var(--teal)}
+</style>
 </head>
 <body>
 <header class="site-header"><div class="site-header__inner">
@@ -43,7 +56,7 @@
     </div>
   </div>
   <div id="profile-content" hidden>
-    <section id="gene-tissue-expression" hidden></section>
+    <section id="gene-atlas-overview" class="gene-panel" aria-label="Detection across DevMap"></section>
     <section id="where-in-devmap" class="gene-panel" aria-labelledby="location-title">
       <aside class="citation"><strong>Citation:</strong> Taylor Research Lab. <cite>DevMap Atlas</cite>.</aside>
       <h2 id="location-title">Where in the atlas?</h2>
@@ -55,6 +68,7 @@
         </table>
       </div>
     </section>
+    <details class="gene-panel" id="gene-section-details"><summary>Explore individual tissue maps</summary><div id="gene-tissue-expression" hidden></div></details>
   </div>
   </div>
 </main>
