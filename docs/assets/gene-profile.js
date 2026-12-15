@@ -218,7 +218,7 @@
     if (release.hgnc) {
       const row = add(list, "li");
       link(row, "DevMap-CHD", "https://doi.org/10.5281/zenodo.22934496");
-      row.append(document.createTextNode(" · Registry membership, not a claim of causality."));
+      row.append(document.createTextNode(" · Registry membership."));
     }
     if (release.ncc?.length) {
       const row = add(list, "li");
