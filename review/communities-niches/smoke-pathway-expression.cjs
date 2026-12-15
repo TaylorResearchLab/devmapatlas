@@ -3,6 +3,8 @@ const dir=require('node:path').resolve(__dirname,'../../docs');
 class El {
  getContext(){return Object.fromEntries(['beginPath','clearRect','moveTo','arc','fill','closePath'].map(k=>[k,()=>{}]));}
  removeAttribute(k){delete this.attrs[k];}
+ focus(){}
+ select(){}
  constructor(tag){this.tag=tag;this.children=[];this.attrs={};this.events={};this.style={};this.classes=[];this.textContent='';this.classList={add:c=>this.classes.push(c)};}
  append(e){this.children.push(e);if(e.tag==='script'){vm.runInContext(fs.readFileSync(dir+'/'+e.src.split('?')[0],'utf8'),ctx);e.onload();}}
  replaceChildren(){this.children=[];}
@@ -10,11 +12,21 @@ class El {
  addEventListener(k,v){this.events[k]=v;}
  get full(){return this.textContent+' '+this.children.map(e=>e.full).join(' ');}
 }
-const ids=Object.fromEntries(['search-status','feature-search','feature-query','match-picker','feature-term','results','heatmap','feature-detail','heat-title','expression-position','pin-pathway','expression-pins','pathway-map','expression-status','expression-scores','expression-genes','expression-overview','expression-overview-results'].map(x=>[x,new El('div')]));
-const ctx=vm.createContext({window:{},document:{getElementById:k=>ids[k],createElement:t=>new El(t),querySelectorAll:()=>[],head:new El('head')},Blob,Response,DecompressionStream,atob});
+const ids=Object.fromEntries(['search-status','feature-search','feature-query','match-picker','feature-term','results','heatmap','feature-detail','heat-title','expression-position','pin-pathway','expression-pins','pathway-map','expression-status','expression-scores','expression-genes','expression-overview','expression-overview-results','feature-by-niche','feature-by-community','feature-niche-view','feature-community-view','feature-community-results','feature-community-status','copy-feature-link','feature-link-status','feature-link-fallback','feature-link-url'].map(x=>[x,new El('div')]));
+const events={};
+const location=new URL('https://devmapatlas.org/features.html');
+let clipboard=null, blocked=false;
+const ctx=vm.createContext({window:{addEventListener:(k,v)=>events[k]=v},
+ document:{getElementById:k=>ids[k],createElement:t=>new El(t),querySelectorAll:()=>[],head:new El('head')},
+ Blob,Response,DecompressionStream,atob,URLSearchParams,location,
+ history:{replaceState(_a,_b,url){location.href=new URL(url,location).href;}},
+ navigator:{clipboard:{async writeText(v){if(blocked)throw Error('Clipboard blocked');clipboard=v;}}},
+ fetch:async path=>({ok:true,text:async()=>fs.readFileSync(dir+'/'+path,'utf8')}),
+ DOMParser:class{parseFromString(s){return {getElementById:id=>({textContent:s.match(new RegExp('<script[^>]*id="'+id+'"[^>]*>(.*?)</script>','s'))[1]})};}}
+});
 vm.runInContext(fs.readFileSync(dir+'/assets/cranley-feature-results.js','utf8'),ctx);
 vm.runInContext(fs.readFileSync(dir+'/assets/pathway-expression.js','utf8'),ctx);
-ids['feature-query'].value='EMT';
+ids['feature-query'].defaultValue=ids['feature-query'].value='EMT';
 vm.runInContext(fs.readFileSync(dir+'/assets/features.js','utf8'),ctx);
 const buttons=()=>ids.heatmap.children[1]?.children.flatMap(x=>x.children.flatMap(td=>td.children))??[];
 (async()=>{
@@ -48,5 +60,31 @@ const buttons=()=>ids.heatmap.children[1]?.children.flatMap(x=>x.children.flatMa
  assert.match(ids['feature-detail'].full,/0 of .*not significant/);
  assert.equal(ctx.window.cranleyFeatureIndex.tested,343344);
  assert.equal(ctx.window.cranleyFeatureIndex.terms.GOBP_SISTER_CHROMATID_COHESION>=0,true);
- console.log('PATHWAY_EXPRESSION_DOM_PASS');
+ const fragment=new URLSearchParams(location.hash.slice(1));
+ assert.equal(fragment.get('term'),'GOBP_SISTER_CHROMATID_COHESION');
+ assert.equal(fragment.get('view'),'niche');
+ assert.ok(fragment.get('age'));
+ assert.ok(fragment.get('niche'));
+ location.hash=new URLSearchParams({term:'GOBP_SISTER_CHROMATID_COHESION',view:'niche',age:16,niche:'LN'});
+ events.hashchange();
+ await awaitUntil(()=>ids['feature-detail'].full.includes('28 of 54'));
+ assert.equal(new URLSearchParams(location.hash.slice(1)).get('niche'),'LN');
+ assert.equal(ids['feature-by-niche'].attrs['aria-pressed'],'true');
+ await ids['copy-feature-link'].events.click();
+ assert.equal(clipboard, location.href);
+ blocked=true;
+ await ids['copy-feature-link'].events.click();
+ assert.equal(ids['feature-link-fallback'].hidden,false);
+ assert.equal(ids['feature-link-url'].value,location.href);
+ location.hash='term=GOBP_SISTER_CHROMATID_COHESION&view=community&cluster=34';
+ events.hashchange();
+ await awaitUntil(()=>ids['feature-community-results'].full.includes('Gene UMAP · Community 34'));
+ assert.equal(ids['feature-by-community'].attrs['aria-pressed'],'true');
+ assert.equal(new URLSearchParams(location.hash.slice(1)).get('cluster'),'34');
+ // Invalid community falls back to a real ranked community, without blanking the view.
+ location.hash='term=GOBP_SISTER_CHROMATID_COHESION&view=community&cluster=999';
+ events.hashchange();
+ await awaitUntil(()=>ids['feature-community-results'].full.includes('Gene UMAP · Community '));
+ assert.notEqual(new URLSearchParams(location.hash.slice(1)).get('cluster'),'999');
+ console.log('PATHWAY_EXPRESSION_AND_DEEP_LINK_DOM_PASS');
 })().catch(e=>{console.error(e);process.exitCode=1;});

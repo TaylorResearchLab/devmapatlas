@@ -31,7 +31,7 @@
     for (const i of set) if (ranked[i]) { ++n; ranks += ranked[i] / 2; }
     return n && m > n ? 100 * (ranks - n*(n+1)/2)/(n*(m-n)) : null;
   }
-  window.attachCranleyPathwayExpression = (index,label) => {
+  window.attachCranleyPathwayExpression = (index,label,onPosition) => {
     const $ = id => document.getElementById(id);
     const box = $('expression-position'), pin = $('pin-pathway'), tags = $('expression-pins');
     const canvas = $('pathway-map'), ctx = canvas.getContext('2d');
@@ -49,7 +49,9 @@
       .sort((x,y) => x[0]-y[0] || x[1].localeCompare(y[1]))
       .forEach(([age,niche,i]) => { add(box,'option',age+' PCW · '+niche).value = i; });
     box.value = index.grid.findIndex(([a,n]) => a === 4 && n === 'Great vessel');
-    box.onchange = () => render();
+    const defaultPosition = box.value;
+    function updatedPosition() { onPosition?.(Number(box.value)); render(); }
+    box.onchange = updatedPosition;
     pin.onclick = () => {
       if (saved.has(term)) saved.delete(term);
       else if (saved.size < 3) saved.add(term);
@@ -182,22 +184,22 @@
       const body=add(t,'tbody');
       for(const row of rows){
         const tr=add(body,'tr'), btn=add(add(tr,'td'),'button',row.where);
-        btn.type='button';btn.onclick=()=>{box.value=row.i;render();box.focus();};
+        btn.type='button';btn.onclick=()=>{box.value=row.i;updatedPosition();box.focus();};
         if(row.i===id) btn.setAttribute('aria-current','true');
         add(tr,'td',row.n.toLocaleString());
         row.v.forEach(v=>{add(tr,'td',v===null?'Not scored':v.toFixed(1));});
       }
     }
-    return {setTerm(t){term=t;render();},setPosition(i){box.value=i;render();}};
+    return {setTerm(t,i){term=t;if(i !== undefined)box.value=i ?? defaultPosition;render();},setPosition(i){box.value=i ?? defaultPosition;render();}};
   };
 
-  window.attachCranleyCommunityFeatures = (index, label) => {
+  window.attachCranleyCommunityFeatures = (index, label, onMode, onCommunity) => {
     const $ = id => document.getElementById(id);
     const byNiche = $('feature-by-niche'), byCommunity = $('feature-by-community');
     const niche = $('feature-niche-view'), community = $('feature-community-view');
     if (!byNiche || !byCommunity || !niche || !community) return;
     const out = $('feature-community-results'), status = $('feature-community-status');
-    let term, generation = 0, memberships;
+    let term, requested, generation = 0, memberships;
 
     function add(parent, tag, value) {
       const node = document.createElement(tag);
@@ -205,17 +207,17 @@
       parent.append(node);
       return node;
     }
-    function setMode(mode) {
+    function setMode(mode, refresh = true) {
       niche.hidden = mode !== 'niche';
       community.hidden = mode !== 'community';
       $('pin-pathway').hidden = !community.hidden;
       byNiche.setAttribute('aria-pressed', String(!niche.hidden));
       byCommunity.setAttribute('aria-pressed', String(!community.hidden));
-      if (!community.hidden && term) void render();
+      if (refresh && !community.hidden && term) void render();
       else ++generation;
     }
-    byNiche.onclick = () => setMode('niche');
-    byCommunity.onclick = () => setMode('community');
+    byNiche.onclick = () => { setMode('niche');onMode?.('niche'); };
+    byCommunity.onclick = () => { setMode('community');onMode?.('community'); };
 
     function groups() {
       if (!memberships) memberships = fetch('./cranley-communities.html').then(async response => {
@@ -297,6 +299,7 @@
         for(const item of ['Community','Overlap','Expected','Fold','q-value'])add(header,'th',item).scope='col';
         const body=add(table,'tbody'), buttons=[];
         function select(row) {
+          requested=row.id;onCommunity?.(row.id);
           title.textContent='Gene UMAP · Community '+row.id;
           links.replaceChildren();const link=add(links,'a','Open community '+row.id);link.href='./cranley-communities.html#cluster='+encodeURIComponent(row.id);
           const symbols=row.overlap.map(i=>plot[i][0]).sort();
@@ -313,11 +316,11 @@
           const q=row.q<.001?row.q.toExponential(2):row.q.toFixed(3);
           add(tr,'td',q+(row.q<.05?' *':''));
         }
-        select(rows[0]);
+        select(rows.find(r => r.id === requested) ?? rows[0]);
       } catch (error) {
         if(token===generation)status.textContent='Community results could not load. Select By community to retry.';
       }
     }
-    return {setTerm(t){term=t;if(!community.hidden)void render();}};
+    return {setMode, setTerm(t,id){term=t;if(id !== undefined)requested=id;if(!community.hidden)void render();}};
   };
 })();

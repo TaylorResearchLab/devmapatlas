@@ -15,8 +15,72 @@
   const names = [...new Set(rows.map(r => r[1]))].sort((a,b) => a.localeCompare(b));
   const ages = [...new Set(rows.map(r => r[0]))].sort((a,b) => a-b);
   const terms = Object.keys(index.terms);
-  const expression = window.attachCranleyPathwayExpression?.(index, label);
-  const communities = window.attachCranleyCommunityFeatures?.(index, label);
+  const termSet = new Set(terms);
+  const copy = byId('copy-feature-link'), feedback = byId('feature-link-status');
+  const fallback = byId('feature-link-fallback'), linkField = byId('feature-link-url');
+  let mode = 'niche', currentTerm = null, selectedPosition = null, selectedCluster = null;
+  let highlightNiche = null;
+  const expression = window.attachCranleyPathwayExpression?.(index, label, rowId => {
+    selectedPosition = rowId;
+    highlightNiche?.(rowId);
+    updateLink();
+  });
+  const communities = window.attachCranleyCommunityFeatures?.(index, label, view => {
+    mode = view;
+    updateLink();
+  }, cluster => {
+    selectedCluster = cluster;
+    updateLink();
+  });
+
+  function updateLink() {
+    if (!currentTerm) return;
+    const hash = new URLSearchParams({term: currentTerm, view: mode});
+    if (mode === 'niche' && selectedPosition !== null && rows[selectedPosition]) {
+      const [age,niche] = rows[selectedPosition];
+      hash.set('age', age);
+      hash.set('niche', niche);
+    }
+    if (mode === 'community' && selectedCluster !== null) hash.set('cluster', selectedCluster);
+    const next = '#' + hash;
+    if (location.hash !== next) {
+      history.replaceState(null, '', next);
+      if (feedback) feedback.textContent = '';
+    }
+    if (linkField) linkField.value = location.href;
+  }
+
+  function restoreLink() {
+    const hash = new URLSearchParams(location.hash.slice(1));
+    const term = hash.get('term');
+    mode = hash.get('view') === 'community' ? 'community' : 'niche';
+    selectedPosition = byPosition.get(position(hash.get('niche'),Number(hash.get('age')))) ?? null;
+    const cluster = hash.get('cluster') || '';
+    selectedCluster = /^[0-9]{1,3}$/.test(cluster) ? cluster : null;
+    communities?.setMode(mode,false);
+    if (termSet.has(term)) {
+      input.value = label(term);
+      search(input.value,term);
+    } else {
+      if (term) input.value = input.defaultValue;
+      search(input.value);
+      if (term) status.textContent = 'That process is not available in this atlas. Showing the default search.';
+    }
+  }
+
+  copy?.addEventListener('click', async () => {
+    updateLink();
+    try {
+      await navigator.clipboard.writeText(location.href);
+      feedback.textContent = 'Link copied.';
+      fallback.hidden = true;
+    } catch {
+      fallback.hidden = false;
+      linkField.focus();
+      linkField.select();
+      feedback.textContent = 'Select and copy the address below.';
+    }
+  });
   const parts = new Map();
   let request = 0;
   function loadPart(slot) {
@@ -52,13 +116,14 @@
     parent.append(el);
     return el;
   }
-  function search(q) {
+  function search(q, preferred) {
     const value = normalized(q);
     const look = aliases.get(value) || [value];
     const pattern = look[0];
     const matches = value ? terms.filter(t => look.some(s => normalized(label(t)).includes(s) || normalized(t) === value)) : [];
     matches.sort((a,b) => Number(normalized(label(b)) === pattern) - Number(normalized(label(a)) === pattern) ||
                          label(a).localeCompare(label(b)));
+    if (preferred && !matches.includes(preferred)) matches.unshift(preferred);
     select.replaceChildren();
     matches.forEach(t => { add(select,'option',label(t)).value = t; });
     picker.hidden = !matches.length;
@@ -68,14 +133,24 @@
         ? 'Showing related biological processes. Sister chromatid cohesion is broader than cohesin complex membership.'
         : `${matches.length} matching process${matches.length === 1 ? '' : 'es'} in the Cranley tests.`
       : value ? 'No matching process is listed in the Cranley tests. Try EMT or cohesin.' : 'Enter a process or keyword.';
-    if (matches.length) render(matches[0]);
-    else ++request;
+    if (matches.length) {
+      select.value = preferred || matches[0];
+      render(select.value);
+    } else {
+      ++request;
+      currentTerm = null;
+      highlightNiche = null;
+      if (location.hash) history.replaceState(null,'',location.pathname + location.search);
+    }
   }
   async function render(term) {
     const sequence = ++request;
+    currentTerm = term;
+    updateLink();
+    highlightNiche = null;
     byId('heat-title').textContent = label(term);
-    expression?.setTerm(term);
-    communities?.setTerm(term);
+    expression?.setTerm(term, selectedPosition);
+    communities?.setTerm(term, selectedCluster);
     heatmap.replaceChildren();
     detail.replaceChildren();
     add(detail, 'p', 'Loading scored results…');
@@ -95,6 +170,7 @@
     ages.forEach(a => { add(header, 'th', `${a} PCW`).scope = 'col'; });
     const body = add(heatmap, 'tbody');
     let active = null;
+    const detailsByRow = new Map();
     for (const name of names) {
       const tr = add(body, 'tr');
       add(tr, 'th', name).scope = 'row';
@@ -122,22 +198,39 @@
         const hue = fold >= 1 ? 164 : 36;
         button.style.backgroundColor = `hsl(${hue} 40% ${96-56*strength}%)`;
         button.style.color = strength > .72 && fold > 1 ? '#fff' : '#172b3b';
-        button.addEventListener('click', () => {
+        const choose = () => {
           active?.setAttribute('aria-pressed','false');
           active = button;
           button.setAttribute('aria-pressed','true');
           detail.replaceChildren();
-          expression?.setPosition(rowId);
           add(detail,'strong',where);
           add(detail,'p',`${overlap} of ${available} eligible genes in this GO set overlapped the ${row[2].toLocaleString()} genes with positive peak specificity in this niche (${row[3].toLocaleString()} genes in the age-specific background). ${fold.toFixed(2)}× enrichment; adjusted q = ${q.toPrecision(5)}${significant ? ' (significant)' : ' (not significant)'}.`);
+        };
+        detailsByRow.set(rowId,choose);
+        button.addEventListener('click', () => {
+          selectedPosition = rowId;
+          expression?.setPosition(rowId);
+          choose();
+          updateLink();
         });
       }
     }
+    highlightNiche = rowId => {
+      const show = detailsByRow.get(rowId);
+      if (show) show();
+      else {
+        active?.setAttribute('aria-pressed','false');
+        active = null;
+        detail.textContent = 'No scored enrichment for the selected niche and age.';
+      }
+    };
+    if (selectedPosition !== null) highlightNiche(selectedPosition);
   }
   form.addEventListener('submit', e => { e.preventDefault(); search(input.value); });
   select.addEventListener('change', () => render(select.value));
   for (const b of document.querySelectorAll('[data-query]')) {
     b.addEventListener('click', () => { input.value = b.dataset.query; search(input.value); });
   }
-  search(input.value);
+  window.addEventListener('hashchange',restoreLink);
+  restoreLink();
 })();
