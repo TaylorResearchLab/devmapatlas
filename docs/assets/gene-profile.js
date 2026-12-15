@@ -109,7 +109,9 @@
     const host = $("gene-atlas-overview");
     host.replaceChildren();
     add(host,"h2","Detection across DevMap");
-    add(host,"p","Each cell shows the median share of spots detecting "+symbol+" across indexed groups for one dataset and age. Select a cell to open its niche links and spot counts.");
+    add(host,"p","Each cell shows the median share of spots detecting "+symbol+" across indexed groups for one dataset and age.");
+    const help = add(host,"p");
+    add(help,"strong","Select a cell, then look below the table for niche counts and links.");
     const scroller = add(host,"div");
     scroller.className = "profile-scroll globe-scroll";
     scroller.tabIndex = 0;
