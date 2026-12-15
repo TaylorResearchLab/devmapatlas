@@ -59,7 +59,14 @@ h1{{line-height:1.15}}a{{color:#155f61}}.layout{{display:grid;grid-template-colu
 <div class="layout">
 <section class="gene-panel"><h2>SOM grid</h2><p>Each tile shows a node ID and its spot count. Select a node to see its spots and atlas anatomy labels.</p><div class="grid">{buttons}</div></section>
 <section class="gene-panel"><h2>Tissue coordinates</h2><svg viewBox="0 0 360 360" role="img" aria-label="C104 spots; selected SOM node highlighted in purple">{dots}</svg><p id="detail" aria-live="polite">Select a node.</p></section>
-</div></main>
+</div>
+<section class="gene-panel" id="som-enrichment" aria-labelledby="som-enrichment-title">
+<h2 id="som-enrichment-title">SOM pathway enrichment</h2>
+<p>Reactome gene-set enrichment (GSEA) uses the archived expression rankings for nodes 0, 1 and 2 in this section. Positive NES favors the selected node; negative NES favors its comparison group. Bold q values mark FDR q &lt; 0.05.</p>
+<p class="muted">The comparable-spots analysis uses spots with overlapping library depth and feature detection within shared coordinate groups. The full analysis uses all spots in those shared coordinate groups.</p>
+<div id="som-enrichment-controls" class="tools"></div>
+<div id="som-enrichment-results" aria-live="polite"><p>Select SOM node 0, 1 or 2 to see its pathway results.</p></div>
+</section></main>
 <script>
 const counts={data};let selected=null;
 const buttons=[...document.querySelectorAll('button[data-node]')];
@@ -75,7 +82,7 @@ for(const button of buttons)button.addEventListener('click',()=>{{
   const n=labels.reduce((s,[,v])=>s+v,0);
   document.querySelector('#detail').textContent=n?('Node '+selected+' · '+n+' spots · '+labels.map(([l,v])=>l+': '+v).join('; ')):('Node '+selected+' · no assigned spots');
 }});
-</script></body></html>
+</script><script src="./assets/c104-som-enrichment.js" defer></script></body></html>
 """
 
 if __name__ == "__main__":
