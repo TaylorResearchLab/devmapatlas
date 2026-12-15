@@ -76,7 +76,7 @@
   }
   $("profile-content").hidden = false;
   $("profile-context").hidden = false;
-  window.renderDevMapTissueExpression?.($("gene-tissue-expression"),symbol);
+
 
   const atlasViews = [
     ["cranley", "Cranley et al. 2026", "Developing heart"],
@@ -86,6 +86,100 @@
     ["gopee-abdomen", "Gopee et al. 2024", "Prenatal abdomen skin"],
     ["zhang", "Zhang et al. 2024", "Embryonic limb skin"]
   ];
+  const overview = new Map();
+
+  // Preserve each dataset's coverage and let one selected cell expand to its indexed niches.
+  const stages = ["4","5","5w6d","6w2d","7","8w1d","10","12","13","16"];
+  const coverage = {
+    cranley:["4","5","7","13","16"], lazar:["7"], leshem:["12"],
+    "gopee-face":["10"], "gopee-abdomen":["10"], zhang:["5w6d","6w2d","7","8w1d"]
+  };
+  const studyNames = {cranley:"Cranley",lazar:"Lázár & Mauron",leshem:"Leshem",
+    "gopee-face":"Gopee","gopee-abdomen":"Gopee",zhang:"Zhang"};
+  function stageKey(row) {
+    const age = row.age.trim().replace(/\s*PCW$/i,"");
+    const limb = {"5.6":"5w6d","6.2":"6w2d","7.0":"7","7w0d":"7","8.1":"8w1d"};
+    return limb[age] ?? age;
+  }
+  function pct(value) {
+    if (value > 0 && value < .001) return "<0.1%";
+    return (100*value).toFixed(1).replace(/\.0$/,"") + "%";
+  }
+  function renderOverview() {
+    const host = $("gene-atlas-overview");
+    host.replaceChildren();
+    add(host,"h2","Detection across DevMap");
+    add(host,"p","Each cell shows the median share of spots detecting "+symbol+" across indexed groups for one dataset and age. Select a cell to see its niches or spatial annotations.");
+    const scroller = add(host,"div");
+    scroller.className = "profile-scroll globe-scroll";
+    scroller.tabIndex = 0;
+    scroller.setAttribute("role","region");
+    scroller.setAttribute("aria-label","Scrollable atlas detection heatmap");
+    const table = add(scroller,"table");
+    table.className = "gene-detection-grid";
+    const head = add(add(table,"thead"),"tr");
+    add(head,"th","Tissue / atlas").scope = "col";
+    for (const stage of stages) add(head,"th",stage).scope = "col";
+    const body = add(table,"tbody");
+    const legend = add(host,"p","Age is in postconceptional weeks (w = weeks, d = days). Darker = higher detection; 0% is a measured median. † = some spots detected despite a zero median. — = age not represented; other labels describe missing data.");
+    legend.className = "overview-note";
+    const focus = add(host,"div");
+    focus.className = "overview-detail";
+    function renderDetail(key, stage, rows, control) {
+      for (const item of table.querySelectorAll("button")) item.setAttribute("aria-pressed",String(item === control));
+      focus.replaceChildren();
+      add(focus,"h3",stage+" · "+studyNames[key]);
+      add(focus,"p",methodologies[key]);
+      const sorted = rows.slice().sort((a,b) =>
+        (b.count/b.spots)-(a.count/a.spots) || b.spots-a.spots || a.niche.localeCompare(b.niche));
+      const first = add(focus,"ul");
+      for (const row of sorted.slice(0,6)) renderNiche(first,key,row);
+      if (sorted.length > 6) {
+        const more = add(focus,"details");
+        add(more,"summary","Show "+(sorted.length-6)+" more groups");
+        const rest = add(more,"ul");
+        for (const row of sorted.slice(6)) renderNiche(rest,key,row);
+      }
+    }
+    for (const [key,,tissue] of atlasViews) {
+      const row = add(body,"tr");
+      const title = add(row,"th",tissue);
+      title.scope = "row";
+      add(title,"small",studyNames[key]);
+      const result = overview.get(key);
+      for (const stage of stages) {
+        const cell = add(row,"td");
+        const rows = (result?.rows || []).filter(r => stageKey(r) === stage);
+        if (!rows.length) {
+          const label = !coverage[key].includes(stage) ? "—" :
+            result?.state === "unmatched" ? "No match" :
+            result?.state === "error" ? "Load error" :
+            result?.state === "loading" ? "Loading" : "Not indexed";
+          cell.textContent = label;
+          cell.className = "overview-na";
+          if (label === "—") cell.setAttribute("aria-label","Age not represented");
+          if (label === "No match") cell.title = "No matching feature in this dataset export";
+          continue;
+        }
+        const rates = rows.map(r => r.count/r.spots).sort((a,b)=>a-b);
+        const m = (rates[Math.floor((rates.length-1)/2)] + rates[Math.floor(rates.length/2)]) / 2;
+        const mixed = m === 0 && rates.at(-1) > 0;
+        const button = add(cell,"button",pct(m)+(mixed?"†":""));
+        button.type = "button";
+        button.setAttribute("aria-pressed","false");
+        button.setAttribute("aria-label",tissue+", "+studyNames[key]+", "+stage+
+          ": "+pct(m)+" median detection, "+rows.length+" measured groups"+
+          (mixed?", some detection despite zero median":""));
+        button.style.backgroundColor = m === 0 ? "#e9eeed" :
+          "hsl(175 44% "+(92-65*m).toFixed(1)+"%)";
+        button.style.color = m > .64 ? "white" : "#182d3b";
+        button.title = rows.length+" indexed groups · range "+pct(rates[0])+"–"+pct(rates.at(-1));
+        button.addEventListener("click",() => renderDetail(key,stage,rows,button));
+      }
+    }
+    add(host,"p","These are descriptive detection rates, not expression intensity or specificity. Assays and indexed groups differ by study; compare with care.");
+  }
+
   const atlasStatus = new Map();
   const atlasPanels = new Map();
   for (const [key, study, tissue] of atlasViews) {
@@ -105,6 +199,17 @@
     }
   }
 
+  const mapDetails = $("gene-section-details");
+  const mapHost = $("gene-tissue-expression");
+  mapDetails.addEventListener("toggle", async () => {
+    if (!mapDetails.open || mapDetails.dataset.loaded) return;
+    mapDetails.dataset.loaded = "true";
+    const rendered = await window.renderDevMapTissueExpression?.(mapHost,symbol);
+    if (!rendered && mapHost.hidden) {
+      mapHost.hidden = false;
+      add(mapHost,"p","No standalone section maps are indexed for this gene. Use the atlas and niche links above to inspect indexed measurements.");
+    }
+  });
   const annotations = $("profile-annotations");
   const release = releases[symbol];
   if (release?.hgnc || release?.ncc?.length) {
@@ -192,11 +297,15 @@
     "gopee-abdomen": "Gopee microenvironments, one specimen. Counts use spots where the leading author weight was more than 1.25 times the next highest.",
     zhang: "Limb skin only. Gopee microenvironments projected onto Zhang sections, not native Zhang niche labels. Counts use spots where the leading weight was more than 1.25 times the next highest."
   };
-  await Promise.all(atlasViews.filter(([key]) => key === "cranley" || (key !== "lazar" && ensembl))
+  const indexed = atlasViews.filter(([key]) => key === "cranley" || (key !== "lazar" && ensembl));
+  indexed.forEach(([key]) => overview.set(key,{state:"loading"}));
+  renderOverview();
+  await Promise.all(indexed
     .map(async ([key, study, tissue]) => {
       const note = atlasStatus.get(key);
       try {
         const rows = key === "cranley" ? await cranleyRows(symbol) : await annotationRows(key, ensembl);
+        overview.set(key, rows === null ? {state:"unmatched"} : {state:"ready",rows});
         if (rows === null) {
           note.textContent = "Not assayed in the indexed sections (no matching Ensembl feature)";
         } else if (rows.length) {
@@ -209,9 +318,11 @@
           note.textContent = "Gene-by-niche detection not yet indexed for this gene";
         }
       } catch {
+        overview.set(key,{state:"error"});
         note.textContent = "Measurements couldn’t load. Reload this page to try again.";
       }
     }));
+  renderOverview();
 
   async function annotationRows(key, id) {
     await new Promise((resolve, reject) => {
