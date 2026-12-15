@@ -76,6 +76,7 @@
   }
   $("profile-content").hidden = false;
   $("profile-context").hidden = false;
+  window.renderDevMapTissueExpression?.($("gene-tissue-expression"),symbol);
 
   const atlasViews = [
     ["cranley", "Cranley et al. 2026", "Developing heart"],
@@ -137,6 +138,24 @@
     cite(germline, "GeneReviews · Alagille Syndrome", "https://www.ncbi.nlm.nih.gov/books/NBK1273/");
     add(diseaseExpression, "p", "In breast cancer, tumor JAG1 expression has been associated with bone metastasis; experimental models support a role in the bone microenvironment. This is tumor-expression evidence, not inherited susceptibility.");
     cite(diseaseExpression, "Sethi et al. · Cancer Cell (2011)", "https://pubmed.ncbi.nlm.nih.gov/21295524/");
+  } else if (hgnc === "HGNC:3327") {
+    add($("gene-summary"), "p", "ELN encodes elastin, an extracellular matrix protein that gives elastic fibers their ability to stretch and recoil. These fibers help vessels, skin and other tissues withstand repeated mechanical strain.");
+    cite($("gene-summary"), "NCBI Gene · curated RefSeq summary", "https://www.ncbi.nlm.nih.gov/gene/2006");
+    link(identifiers, "OMIM:130160", "https://omim.org/entry/130160");
+    add(expression, "p", "Prenatal detection is shown by atlas and section. Pediatric expression is not yet indexed.");
+    cite(expression, "Human Protein Atlas · ELN tissue expression", "https://www.proteinatlas.org/ENSG00000049540-ELN/tissue");
+    add(germline, "p", "Pathogenic variants in ELN are associated with supravalvular aortic stenosis and autosomal dominant cutis laxa.");
+    cite(germline, "NCBI Gene · ELN", "https://www.ncbi.nlm.nih.gov/gene/2006");
+    add(diseaseExpression, "p", "No disease-associated expression evidence has been curated for this profile.");
+  } else if (hgnc === "HGNC:4504") {
+    add($("gene-summary"), "p", "LGR5 is a receptor for R-spondins that modulate Wnt signaling. It helps maintain adult intestinal stem cells. The current DevMap panels show heart and skin sections, not an intestinal atlas.");
+    cite($("gene-summary"), "NCBI Gene · curated RefSeq summary", "https://www.ncbi.nlm.nih.gov/gene/8549");
+    link(identifiers, "OMIM:606667", "https://omim.org/entry/606667");
+    add(expression, "p", "Prenatal detection is shown by atlas and section. Pediatric expression is not yet indexed.");
+    add(expression, "p", "External human colon data, not yet integrated: LGR5 RNA was diffuse at 10 PCW and localized to the crypt base at later stages.");
+    cite(expression, "Fawkner-Corbett et al. · colon tissue images (Fig. 3G)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7864098/#fig3");
+    add(germline, "p", "No germline gene–disease evidence has been curated for this profile.");
+    add(diseaseExpression, "p", "No disease-associated expression evidence has been curated for this profile.");
   } else {
     add($("gene-summary"), "p", "No functional summary has been curated for this gene in DevMap.");
     add(expression, "p", "Pediatric and adult expression are not yet indexed for this gene. See Where in DevMap? for atlas measurements.");

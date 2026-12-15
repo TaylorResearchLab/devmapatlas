@@ -47,3 +47,21 @@ denominator, and input hashes. No per-spot counts, source weights, barcodes
 or coordinates are published. Lázár does not yet have a gene-by-niche
 detection index. Results link to the corresponding atlas selection, not to
 spot overlays.
+
+### Tissue expression maps
+
+The JAG1, ELN and LGR5 pilot uses rendered, section-level Visium images.
+It covers Cranley 4/5 PCW, Leshem D1, Gopee face and abdomen, and the audited
+skin-focused subset of the Zhang limb captures. Cranley 4 PCW uses its
+registered atlas-source histology. The other views use source spot positions
+without histology. Gopee maps show all measured tissue spots in the filtered
+matrix (including spots outside the subset assigned a dominant microenvironment);
+the niche table only describes qualifying spots in a named niche. The Zhang
+maps show the matched skin subset, not the entire limb. Leshem uses tissue
+spots with positive library depth. Each measured zero is gray. Nonzero values
+use a fixed color scale for log(1 + counts per 10,000), clipped at 5, not an
+across-study quantitative calibration.
+
+Run `scripts/build_tissue_expression_maps.py --help` for inputs. Source HDF5
+files, barcodes, weights, and per-spot records are not included. The
+repository includes raster displays and a checksum/count audit.

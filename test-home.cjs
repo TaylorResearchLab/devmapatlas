@@ -32,6 +32,11 @@ const {chromium} = require("playwright");
     assert.match(await jag.locator("#gene-identifiers").innerText(),/OMIM:601920/);
     assert.match(await jag.locator("#germline").innerText(),/Alagille syndrome/);
     assert.equal(await jag.locator("#atlas-coverage > tr").count(),6);
+    const map = jag.getByRole("img",{name:/JAG1 spatial expression map/});
+    await map.waitFor();
+    assert.match(await map.getAttribute("alt"), /4 PCW/);
+    await jag.getByRole("combobox",{name:"Tissue expression section"}).selectOption("HCAHeartST11605167");
+    assert.match(await jag.locator("#gene-tissue-expression figcaption").innerText(),/510 of 692/);
     await jag.getByText("Detected in 86 of 86 indexed groups", {exact:true}).waitFor();
     for (const [study, tissue, niche, value] of [
       ["Leshem", "Outflow tract and valves", "Mesenchymal_clust9", "284/438"],
@@ -53,6 +58,8 @@ const {chromium} = require("playwright");
     await niche.click();
     assert.equal(await jag.getByRole("combobox",{name:"Niche",exact:true}).inputValue(),"Great vessel");
     assert.match(jag.url(),/gene=JAG1/);
+    await jag.getByRole("img",{name:/JAG1 spatial expression map/}).waitFor();
+    assert.match(await jag.locator(".tissue-expression-panel figcaption").innerText(),/entire plotted section/);
     await jag.close();
 
     const hgnc = await search("hgnc:6188","JAG1");

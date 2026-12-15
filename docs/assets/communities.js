@@ -35,6 +35,14 @@ function map(rows,myLabel){
  }
  return cv
 }
+let tissueRenderer;
+function loadTissueRenderer(){
+ if(!tissueRenderer)tissueRenderer=new Promise((resolve,reject)=>{
+  const style=el("link"); style.rel="stylesheet";style.href="./assets/tissue-expression.css";document.head.append(style);
+  const script=el("script");script.onload=resolve;script.onerror=reject;script.src="./assets/tissue-expression.js";document.head.append(script);
+ });
+ return tissueRenderer;
+}
 function render(restoreFocus=null){
  $("controls").replaceChildren();const dest=$("view");dest.replaceChildren();
  const scopes=d.niches.filter(n=>n.age===age);
@@ -47,8 +55,15 @@ function render(restoreFocus=null){
  if(focusGene){
   const context=note("Opened from the gene profile for ");
   const a=el("a",focusGene);a.href="./gene.html?"+new URLSearchParams({gene:focusGene});
-  context.append(a,document.createTextNode(". This atlas view does not show a gene-expression overlay."));
+  context.append(a,document.createTextNode("."));
   dest.append(context);
+  if(["JAG1","ELN","LGR5"].includes(focusGene)){
+   const maps=el("section");dest.append(maps);
+   loadTissueRenderer().then(()=>window.renderDevMapTissueExpression(maps,focusGene,{study:location.pathname.split("/").pop().replace(/\.html$/,""),sections:target.sections,section}))
+    .catch(()=>maps.textContent="Tissue expression map is unavailable.");
+  } else {
+   context.append(document.createTextNode(" No gene-expression map is indexed for this gene here."));
+  }
  }
  const picks={};
  picks.age=picker("Developmental age",ages,age,v=>{age=v;section=null;render("age")});

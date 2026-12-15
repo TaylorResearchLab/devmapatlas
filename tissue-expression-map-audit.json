@@ -1,0 +1,130 @@
+{
+  "genes": {
+    "JAG1": "ENSG00000101384",
+    "ELN": "ENSG00000049540",
+    "LGR5": "ENSG00000139292"
+  },
+  "measurement": "ln(1 + raw gene count per 10,000 total counts), capped at 5 for color",
+  "sources": {
+    "HCAHeartST13162332": {
+      "sha256": "9ca5e256a3f9b534467fef0a3856180a52bc40b7fe9283f02bb4a0a0c28c9e6f",
+      "spots": 413,
+      "histology": true,
+      "JAG1": 226,
+      "ELN": 266,
+      "LGR5": 42
+    },
+    "HCAHeartST11605167": {
+      "sha256": "bd549138e7cbf266fe0d3171b5f4be65b6268093a9532edd8c1b6e7e8c0d29e1",
+      "spots": 692,
+      "histology": false,
+      "JAG1": 510,
+      "ELN": 427,
+      "LGR5": 58
+    },
+    "HCAHeartST11605168": {
+      "sha256": "bd549138e7cbf266fe0d3171b5f4be65b6268093a9532edd8c1b6e7e8c0d29e1",
+      "spots": 639,
+      "histology": false,
+      "JAG1": 457,
+      "ELN": 383,
+      "LGR5": 54
+    },
+    "D1": {
+      "sha256": "a75b8c2f169e6f46ffcd60d5eead627ffb0c5ea32990761a6dea1a3b20da2963",
+      "spots": 1983,
+      "histology": false,
+      "JAG1": 684,
+      "ELN": 1939,
+      "LGR5": 44
+    },
+    "HCA_rFSKI13460603": {
+      "sha256": "f96ac584fbd1809565a3a2752abfb15aa8de2f87867352ce7a178cb22a8f185c",
+      "spots": 192,
+      "histology": false,
+      "JAG1": 37,
+      "ELN": 40,
+      "LGR5": 2
+    },
+    "HCA_rFSKI13460604": {
+      "sha256": "05d42ca13ec21502901802ac5f6a6f9ba9e86c64d98664cce817f8243280eeca",
+      "spots": 285,
+      "histology": false,
+      "JAG1": 24,
+      "ELN": 38,
+      "LGR5": 6
+    },
+    "HCA_rFSKI13460601": {
+      "sha256": "71c9cf7c1e4368dd38a58c864b5e1d7330a0d02e678a3fc8948f4fa89e414617",
+      "spots": 922,
+      "histology": false,
+      "JAG1": 41,
+      "ELN": 199,
+      "LGR5": 36
+    },
+    "HCA_rFSKI13460602": {
+      "sha256": "2ba0480aeab0efd4a8e41d0a7dcd6398bada2b85ee233c71e6776dd6425237ee",
+      "spots": 464,
+      "histology": false,
+      "JAG1": 43,
+      "ELN": 178,
+      "LGR5": 20
+    },
+    "WSSS_THYst9383359": {
+      "sha256": "35bb41cc6a296746fb247b527c8dc77afd13212fbf37835ad6d14cfe96d59fe3",
+      "spots": 83,
+      "histology": false,
+      "JAG1": 2,
+      "ELN": 36,
+      "LGR5": 1
+    },
+    "WSSS_THYst9383361": {
+      "sha256": "d6937ce67d901aac107956633935e95c0bd40d7d25de575a0dab31c584167ffd",
+      "spots": 40,
+      "histology": false,
+      "JAG1": 6,
+      "ELN": 12,
+      "LGR5": 0
+    },
+    "WSSS_THYst9383362": {
+      "sha256": "660b79d056d0446d26dce2539cf3da2cb6c71a9932f86f2b411ee934ece32ae2",
+      "spots": 64,
+      "histology": false,
+      "JAG1": 7,
+      "ELN": 47,
+      "LGR5": 4
+    },
+    "WSSS_THYst9699523": {
+      "sha256": "59cfce7c1f3d6f52fee108ab566c8d4c19811893854842a07e215679c8f1a11d",
+      "spots": 81,
+      "histology": false,
+      "JAG1": 17,
+      "ELN": 51,
+      "LGR5": 7
+    },
+    "WSSS_THYst9699524": {
+      "sha256": "4ac0c921ddb424962036adb4754d281a9bbdbb20cc65cb8309149e15c4e28827",
+      "spots": 85,
+      "histology": false,
+      "JAG1": 15,
+      "ELN": 49,
+      "LGR5": 4
+    },
+    "WSSS_THYst9699525": {
+      "sha256": "3876c74ea6efd1469a2de12bfa2aa7d9d8a78853211c1b8435b2146373dd3f28",
+      "spots": 63,
+      "histology": false,
+      "JAG1": 10,
+      "ELN": 20,
+      "LGR5": 9
+    },
+    "WSSS_THYst9699526": {
+      "sha256": "a2562254965d3c442c6c0c461d8fb62518d48685b08039093ad3f79f3336196c",
+      "spots": 42,
+      "histology": false,
+      "JAG1": 11,
+      "ELN": 15,
+      "LGR5": 5
+    }
+  }
+}

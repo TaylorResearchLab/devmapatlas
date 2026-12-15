@@ -7,10 +7,12 @@
 <link rel="stylesheet" href="./assets/communities.css">
 <link rel="stylesheet" href="./assets/site-header.css">
 <link rel="stylesheet" href="./assets/gene-profile.css?v=2">
+<link rel="stylesheet" href="./assets/tissue-expression.css">
+<script src="./assets/tissue-expression.js" defer></script>
 <script src="./assets/releases.js" defer></script>
 <script src="./assets/gene-catalog.js" defer></script>
 <script src="./assets/cranley-feature-results.js" defer></script>
-<script src="./assets/gene-profile.js?v=2" defer></script>
+<script src="./assets/gene-profile.js?v=3" defer></script>
 </head>
 <body>
 <header class="site-header"><div class="site-header__inner">
@@ -41,6 +43,7 @@
     </div>
   </div>
   <div id="profile-content" hidden>
+    <section id="gene-tissue-expression" hidden></section>
     <section id="where-in-devmap" class="gene-panel" aria-labelledby="location-title">
       <aside class="citation"><strong>Citation:</strong> Taylor Research Lab. <cite>DevMap Atlas</cite>.</aside>
       <h2 id="location-title">Where in the atlas?</h2>

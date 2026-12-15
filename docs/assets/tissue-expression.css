@@ -1,0 +1,10 @@
+.tissue-expression-panel{border:1px solid var(--rule);border-radius:3px;padding:14px 16px;margin:0 0 14px}
+.tissue-expression-panel h2{margin:.2em 0 .45em;font-size:1.45rem}
+.tissue-expression-panel select{max-width:100%;margin:.2rem 0 .6rem}
+.tissue-expression-panel figure{margin:0}
+.tissue-expression-panel img{width:100%;height:auto;aspect-ratio:680/405;display:block;object-fit:contain;background:#faf9f6}
+.tissue-expression-panel figcaption{color:var(--muted);font-size:.85rem;margin:.35rem 0;text-align:left}
+.tissue-expression-key{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.8rem;margin-top:.45rem}
+.tissue-expression-key i{vertical-align:middle;margin-right:.4rem;display:inline-block}
+.tissue-expression-key .zero{width:.7rem;height:.7rem;border-radius:50%;background:#c9ced0}
+.tissue-expression-key .ramp{width:3rem;height:.55rem;background:linear-gradient(90deg,#abdbd3,#33979a,#0e6078,#1a3055)}
