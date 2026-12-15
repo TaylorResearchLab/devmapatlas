@@ -1,0 +1,6 @@
+contrast	full_pos	full_neg	common_pos	common_neg	state
+node0_vs_other_GV	13	80	13	45	SUPPORTED
+node1_vs_other_GV	12	80	12	39	SUPPORTED
+node2_vs_other_GV	8	80	8	8	SUPPORTED
+node0_vs_nodes1and2	13	20	11	7	SUPPORTED
+node1_vs_node2	12	8	4	8	INSUFFICIENT_COMMON_SUPPORT
