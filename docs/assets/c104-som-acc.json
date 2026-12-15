@@ -1,0 +1,714 @@
+{
+  "section": "C104",
+  "grid": 8,
+  "min_spots_candidate": 5,
+  "distance": "euclidean on original 20-PC prototypes",
+  "linkage": "complete",
+  "adjacency": "edge only",
+  "edge_distance_quantile": 0.25,
+  "cutoff": 5.5675340409214975,
+  "original_assignments_reproduced": 413,
+  "h5ad_sha256": "ec0cc9309314708a71c5c316e8cb8495e7f7a9f22ee426cf26d36e201b1e8b64",
+  "som_sha256": "49d57d8f949bd917ced39f4cca0d476efa0d4f177952196ae04683780c808a62",
+  "seed": 20261102,
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2"
+  },
+  "original_groups_under_5": 24,
+  "merges": [
+    {
+      "left": [
+        54
+      ],
+      "right": [
+        62
+      ],
+      "distance": 3.2654956776459203
+    },
+    {
+      "left": [
+        5
+      ],
+      "right": [
+        13
+      ],
+      "distance": 4.324996015648337
+    },
+    {
+      "left": [
+        44
+      ],
+      "right": [
+        52
+      ],
+      "distance": 4.47209125978562
+    },
+    {
+      "left": [
+        30
+      ],
+      "right": [
+        31
+      ],
+      "distance": 4.699235687879816
+    },
+    {
+      "left": [
+        22
+      ],
+      "right": [
+        23
+      ],
+      "distance": 4.786204138179253
+    },
+    {
+      "left": [
+        6
+      ],
+      "right": [
+        14
+      ],
+      "distance": 5.1224405138542615
+    }
+  ],
+  "cutoff_sensitivity": [
+    {
+      "quantile": 0.2,
+      "cutoff": 5.149853429139839,
+      "groups": 58,
+      "groups_under_5": 18,
+      "primary_merged_groups_retained": 6
+    },
+    {
+      "quantile": 0.25,
+      "cutoff": 5.5675340409214975,
+      "groups": 58,
+      "groups_under_5": 18,
+      "primary_merged_groups_retained": 6
+    },
+    {
+      "quantile": 0.3,
+      "cutoff": 6.164394767658927,
+      "groups": 57,
+      "groups_under_5": 17,
+      "primary_merged_groups_retained": 6
+    }
+  ],
+  "groups": [
+    {
+      "id": "G1",
+      "tiles": [
+        0
+      ],
+      "spots": 13,
+      "anatomy": {
+        "Great vessel": 13
+      }
+    },
+    {
+      "id": "G2",
+      "tiles": [
+        1
+      ],
+      "spots": 14,
+      "anatomy": {
+        "Great vessel": 14
+      }
+    },
+    {
+      "id": "G3",
+      "tiles": [
+        2
+      ],
+      "spots": 8,
+      "anatomy": {
+        "Great vessel": 8
+      }
+    },
+    {
+      "id": "G4",
+      "tiles": [
+        3
+      ],
+      "spots": 3,
+      "anatomy": {
+        "Great vessel": 2,
+        "Epicardium": 1
+      }
+    },
+    {
+      "id": "G5",
+      "tiles": [
+        4
+      ],
+      "spots": 5,
+      "anatomy": {
+        "Epicardium": 5
+      }
+    },
+    {
+      "id": "G6",
+      "tiles": [
+        5,
+        13
+      ],
+      "spots": 11,
+      "anatomy": {
+        "Epicardium": 11
+      }
+    },
+    {
+      "id": "G7",
+      "tiles": [
+        6,
+        14
+      ],
+      "spots": 11,
+      "anatomy": {
+        "Epicardium": 11
+      }
+    },
+    {
+      "id": "G8",
+      "tiles": [
+        7
+      ],
+      "spots": 15,
+      "anatomy": {
+        "Epicardium": 15
+      }
+    },
+    {
+      "id": "G9",
+      "tiles": [
+        8
+      ],
+      "spots": 2,
+      "anatomy": {
+        "Great vessel": 2
+      }
+    },
+    {
+      "id": "G10",
+      "tiles": [
+        9
+      ],
+      "spots": 1,
+      "anatomy": {
+        "Great vessel": 1
+      }
+    },
+    {
+      "id": "G11",
+      "tiles": [
+        10
+      ],
+      "spots": 6,
+      "anatomy": {
+        "Great vessel": 6
+      }
+    },
+    {
+      "id": "G12",
+      "tiles": [
+        11
+      ],
+      "spots": 6,
+      "anatomy": {
+        "Great vessel": 6
+      }
+    },
+    {
+      "id": "G13",
+      "tiles": [
+        12
+      ],
+      "spots": 7,
+      "anatomy": {
+        "Great vessel": 5,
+        "Epicardium": 2
+      }
+    },
+    {
+      "id": "G14",
+      "tiles": [
+        15
+      ],
+      "spots": 3,
+      "anatomy": {
+        "Epicardium": 2,
+        "Ventricle - Compact - Left": 1
+      }
+    },
+    {
+      "id": "G15",
+      "tiles": [
+        16
+      ],
+      "spots": 5,
+      "anatomy": {
+        "Great vessel": 5
+      }
+    },
+    {
+      "id": "G16",
+      "tiles": [
+        17
+      ],
+      "spots": 5,
+      "anatomy": {
+        "Great vessel": 5
+      }
+    },
+    {
+      "id": "G17",
+      "tiles": [
+        18
+      ],
+      "spots": 9,
+      "anatomy": {
+        "Great vessel": 9
+      }
+    },
+    {
+      "id": "G18",
+      "tiles": [
+        19
+      ],
+      "spots": 5,
+      "anatomy": {
+        "Great vessel": 5
+      }
+    },
+    {
+      "id": "G19",
+      "tiles": [
+        20
+      ],
+      "spots": 1,
+      "anatomy": {
+        "Epicardium": 1
+      }
+    },
+    {
+      "id": "G20",
+      "tiles": [
+        21
+      ],
+      "spots": 3,
+      "anatomy": {
+        "Epicardium": 1,
+        "VCS - Proximal": 1,
+        "Ventricle - Compact - Right": 1
+      }
+    },
+    {
+      "id": "G21",
+      "tiles": [
+        22,
+        23
+      ],
+      "spots": 8,
+      "anatomy": {
+        "Ventricle - Compact - Right": 4,
+        "VCS - Proximal": 3,
+        "Epicardium": 1
+      }
+    },
+    {
+      "id": "G22",
+      "tiles": [
+        24
+      ],
+      "spots": 2,
+      "anatomy": {
+        "Great vessel": 2
+      }
+    },
+    {
+      "id": "G23",
+      "tiles": [
+        25
+      ],
+      "spots": 6,
+      "anatomy": {
+        "Great vessel": 6
+      }
+    },
+    {
+      "id": "G24",
+      "tiles": [
+        26
+      ],
+      "spots": 3,
+      "anatomy": {
+        "Great vessel": 3
+      }
+    },
+    {
+      "id": "G25",
+      "tiles": [
+        27
+      ],
+      "spots": 3,
+      "anatomy": {
+        "Great vessel": 3
+      }
+    },
+    {
+      "id": "G26",
+      "tiles": [
+        28
+      ],
+      "spots": 1,
+      "anatomy": {
+        "Great vessel": 1
+      }
+    },
+    {
+      "id": "G27",
+      "tiles": [
+        29
+      ],
+      "spots": 5,
+      "anatomy": {
+        "Ventricle - Compact - Right": 4,
+        "VCS - Proximal": 1
+      }
+    },
+    {
+      "id": "G28",
+      "tiles": [
+        30,
+        31
+      ],
+      "spots": 16,
+      "anatomy": {
+        "VCS - Proximal": 15,
+        "Ventricle - Compact - Right": 1
+      }
+    },
+    {
+      "id": "G29",
+      "tiles": [
+        32
+      ],
+      "spots": 1,
+      "anatomy": {
+        "Great vessel": 1
+      }
+    },
+    {
+      "id": "G30",
+      "tiles": [
+        33
+      ],
+      "spots": 9,
+      "anatomy": {
+        "Great vessel": 9
+      }
+    },
+    {
+      "id": "G31",
+      "tiles": [
+        34
+      ],
+      "spots": 6,
+      "anatomy": {
+        "Great vessel": 6
+      }
+    },
+    {
+      "id": "G32",
+      "tiles": [
+        35
+      ],
+      "spots": 5,
+      "anatomy": {
+        "Great vessel": 5
+      }
+    },
+    {
+      "id": "G33",
+      "tiles": [
+        36
+      ],
+      "spots": 3,
+      "anatomy": {
+        "Adventitia - Coronary": 1,
+        "Epicardium": 1,
+        "Ventricle - Compact - Right": 1
+      }
+    },
+    {
+      "id": "G34",
+      "tiles": [
+        37
+      ],
+      "spots": 7,
+      "anatomy": {
+        "Ventricle - Compact - Right": 4,
+        "VCS - Proximal": 3
+      }
+    },
+    {
+      "id": "G35",
+      "tiles": [
+        38
+      ],
+      "spots": 9,
+      "anatomy": {
+        "VCS - Proximal": 9
+      }
+    },
+    {
+      "id": "G36",
+      "tiles": [
+        39
+      ],
+      "spots": 6,
+      "anatomy": {
+        "VCS - Proximal": 4,
+        "Ventricle - Compact - Right": 2
+      }
+    },
+    {
+      "id": "G37",
+      "tiles": [
+        40
+      ],
+      "spots": 4,
+      "anatomy": {
+        "Great vessel": 4
+      }
+    },
+    {
+      "id": "G38",
+      "tiles": [
+        41
+      ],
+      "spots": 4,
+      "anatomy": {
+        "Great vessel": 4
+      }
+    },
+    {
+      "id": "G39",
+      "tiles": [
+        42
+      ],
+      "spots": 2,
+      "anatomy": {
+        "Great vessel": 2
+      }
+    },
+    {
+      "id": "G40",
+      "tiles": [
+        43
+      ],
+      "spots": 2,
+      "anatomy": {
+        "Ventricle - Compact - Right": 2
+      }
+    },
+    {
+      "id": "G41",
+      "tiles": [
+        44,
+        52
+      ],
+      "spots": 17,
+      "anatomy": {
+        "Endocardium - Ventricular": 15,
+        "Ventricle - Compact - Right": 2
+      }
+    },
+    {
+      "id": "G42",
+      "tiles": [
+        45
+      ],
+      "spots": 10,
+      "anatomy": {
+        "Endocardium - Ventricular": 5,
+        "Ventricle - Compact - Right": 4,
+        "VCS - Proximal": 1
+      }
+    },
+    {
+      "id": "G43",
+      "tiles": [
+        46
+      ],
+      "spots": 8,
+      "anatomy": {
+        "Ventricle - Compact - Right": 5,
+        "Endocardium - Ventricular": 1,
+        "VCS - Distal": 1,
+        "VCS - Proximal": 1
+      }
+    },
+    {
+      "id": "G44",
+      "tiles": [
+        47
+      ],
+      "spots": 19,
+      "anatomy": {
+        "Ventricle - Compact - Left": 12,
+        "Ventricle - Compact - Right": 6,
+        "Adventitia - Coronary": 1
+      }
+    },
+    {
+      "id": "G45",
+      "tiles": [
+        48
+      ],
+      "spots": 7,
+      "anatomy": {
+        "Great vessel": 7
+      }
+    },
+    {
+      "id": "G46",
+      "tiles": [
+        49
+      ],
+      "spots": 11,
+      "anatomy": {
+        "Great vessel": 11
+      }
+    },
+    {
+      "id": "G47",
+      "tiles": [
+        50
+      ],
+      "spots": 5,
+      "anatomy": {
+        "Great vessel": 5
+      }
+    },
+    {
+      "id": "G48",
+      "tiles": [
+        51
+      ],
+      "spots": 5,
+      "anatomy": {
+        "Endocardium - Ventricular": 3,
+        "Ventricle - Compact - Right": 2
+      }
+    },
+    {
+      "id": "G49",
+      "tiles": [
+        53
+      ],
+      "spots": 7,
+      "anatomy": {
+        "Endocardium - Ventricular": 6,
+        "VCS - Distal": 1
+      }
+    },
+    {
+      "id": "G50",
+      "tiles": [
+        54,
+        62
+      ],
+      "spots": 15,
+      "anatomy": {
+        "Ventricle - Compact - Right": 10,
+        "Endocardium - Ventricular": 5
+      }
+    },
+    {
+      "id": "G51",
+      "tiles": [
+        55
+      ],
+      "spots": 8,
+      "anatomy": {
+        "Ventricle - Compact - Right": 5,
+        "Ventricle - Compact - Left": 3
+      }
+    },
+    {
+      "id": "G52",
+      "tiles": [
+        56
+      ],
+      "spots": 9,
+      "anatomy": {
+        "Great vessel": 9
+      }
+    },
+    {
+      "id": "G53",
+      "tiles": [
+        57
+      ],
+      "spots": 4,
+      "anatomy": {
+        "Great vessel": 4
+      }
+    },
+    {
+      "id": "G54",
+      "tiles": [
+        58
+      ],
+      "spots": 1,
+      "anatomy": {
+        "Great vessel": 1
+      }
+    },
+    {
+      "id": "G55",
+      "tiles": [
+        59
+      ],
+      "spots": 7,
+      "anatomy": {
+        "Endocardium - Ventricular": 7
+      }
+    },
+    {
+      "id": "G56",
+      "tiles": [
+        60
+      ],
+      "spots": 16,
+      "anatomy": {
+        "Endocardium - Ventricular": 14,
+        "VCS - Distal": 2
+      }
+    },
+    {
+      "id": "G57",
+      "tiles": [
+        61
+      ],
+      "spots": 15,
+      "anatomy": {
+        "Endocardium - Ventricular": 14,
+        "Ventricle - Compact - Left": 1
+      }
+    },
+    {
+      "id": "G58",
+      "tiles": [
+        63
+      ],
+      "spots": 14,
+      "anatomy": {
+        "Ventricle - Compact - Right": 14
+      }
+    }
+  ]
+}
