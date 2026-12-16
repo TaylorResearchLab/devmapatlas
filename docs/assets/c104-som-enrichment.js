@@ -50,6 +50,7 @@
     } catch{if(token===generation)result.textContent="The enrichment archive could not load. Select the node again to retry.";}
   }
   if(!host)return;
+  document.addEventListener("som-archive-selection",event=>update(event.detail));
   for(const button of document.querySelectorAll("button[data-node]"))button.addEventListener("click",()=>update(Number(button.dataset.node)));
   document.querySelector('button[data-node="0"]')?.click();
 })();

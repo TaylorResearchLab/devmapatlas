@@ -6,6 +6,8 @@
   const dots=[...document.querySelectorAll("circle[data-node]")];
   const detail=document.querySelector("#detail");
   const enrichment=document.querySelector("#som-enrichment");
+  const archivedTitle=enrichment.querySelector("h2");
+  const originalTitle=archivedTitle.textContent;
   const jump=document.querySelector('#som-enrichment-jump');
   const hint=document.querySelector('#som-group-note');
   const groups=new Map();
@@ -26,12 +28,24 @@
       if(active)dot.parentNode.append(dot);
     }
     detail.textContent=group.id+" · Original "+(group.tiles.length===1?"node ":"nodes ")+group.tiles.join(" + ")+" · "+group.spots+" spots · "+Object.entries(group.anatomy).map(([key,n])=>key+": "+n).join("; ");
-    document.dispatchEvent(new CustomEvent("som-acc-selection",{detail:group}));
+    const tile=group.tiles[0];
+    const showArchive=group.tiles.length===1 && tile<3;
+    enrichment.hidden=!showArchive;
+    const link=jump.querySelector("a");
+    link.href=showArchive?"#som-enrichment":"#som-group-enrichment";
+    link.textContent=showArchive?"View archived Reactome results for tile "+tile:"Scroll down for enrichment results";
+    document.dispatchEvent(new CustomEvent("som-acc-selection",{detail:showArchive?null:group}));
+    if(showArchive){
+      archivedTitle.textContent="Archived Reactome enrichment · Tile "+tile;
+      document.dispatchEvent(new CustomEvent("som-archive-selection",{detail:tile}));
+    }
   }
   function restore(){
     hint.hidden=true;hint.textContent="";
     document.dispatchEvent(new CustomEvent("som-acc-selection",{detail:null}));
+    archivedTitle.textContent=originalTitle;
     jump.querySelector("a").href="#som-enrichment";
+    jump.querySelector("a").textContent="Scroll down for enrichment results";
     enrichment.hidden=false;jump.hidden=false;
     for(const tile of tiles)resetTile(tile);
     const tile=tiles.find(t=>t.getAttribute("aria-pressed")==="true")??tiles[0];
@@ -75,7 +89,7 @@
         }
       }
       enrichment.hidden=true;jump.hidden=false;jump.querySelector("a").href="#som-group-enrichment";
-      hint.textContent=merged.length+" groups combine neighboring SOM tiles (80th-percentile distance cutoff). Select either tile to highlight the combined spots, which can lie in separate parts of the section. Scroll down for enrichment results.";
+      hint.textContent=merged.length+" groups combine neighboring SOM tiles (80th-percentile distance cutoff). Select either tile to highlight the combined spots, which can lie in separate parts of the section. Tiles 0–2 have archived Reactome results; tested pairs have new enrichment results.";
       const selected=groups.get(Number(tiles.find(t=>t.getAttribute("aria-pressed")==="true")?.dataset.node));
       mark(selected?.tiles.length>1?selected:merged[0]??data.groups[0]);
     }catch{

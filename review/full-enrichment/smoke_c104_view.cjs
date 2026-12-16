@@ -22,7 +22,10 @@ await host.getByText('5 pair spots vs 35 comparison spots',{exact:false}).waitFo
 await host.getByLabel("Same-direction hits in both comparisons").check();
 await host.getByText('16 matching terms',{exact:false}).waitFor();
 await page.locator('button[data-node="0"]').click();
-await host.getByText('Tile 0 is a single tile',{exact:false}).waitFor();
+await page.locator('#som-enrichment').getByText('13 spots in the selected node vs 45 comparison spots',{exact:false}).waitFor();
+assert.equal(await host.isVisible(),false);
+assert.equal(await page.locator('#som-view').inputValue(),'grouped');
+assert.equal(await page.locator('#som-enrichment-jump a').textContent(),'View archived Reactome results for tile 0');
 await page.locator('#som-view').selectOption('original');
 assert.equal(await host.isVisible(),false);
 assert.equal(await page.locator('#som-enrichment').isVisible(),true);
