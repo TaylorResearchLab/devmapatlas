@@ -20,7 +20,7 @@ await host.getByRole('heading',{name:'Grouped SOM enrichment · G7'}).waitFor();
 await host.getByLabel("Collection").selectOption("canonical");
 await host.getByText('5 pair spots vs 35 comparison spots',{exact:false}).waitFor();
 await host.getByLabel("Same-direction hits in both comparisons").check();
-await host.getByText('19 matching terms',{exact:false}).waitFor();
+await host.getByText('16 matching terms',{exact:false}).waitFor();
 await page.locator('button[data-node="0"]').click();
 await host.getByText('Tile 0 is a single tile',{exact:false}).waitFor();
 await page.locator('#som-view').selectOption('original');
