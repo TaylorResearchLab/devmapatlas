@@ -50,7 +50,7 @@ function genes(){
  visibleGenes=v;copyBtn.disabled=v.length===0;copyStatus.textContent="";
 }
 const isCranley=d.study.startsWith("Cranley");
-let nccResults=null, chdResults=null;
+let nccResults=null, chdResults=null, chdSources=null;
 const requestedCollection=new URLSearchParams(location.search).get("collection");
 function showRelease(k, results, label){
  const data=results.groups[k], wrap=el("div"), explanation=el("p",
@@ -58,6 +58,7 @@ function showRelease(k, results, label){
   " genes in the Cranley Leiden graph. Benjamini–Hochberg across "+results.tests.toLocaleString()+
   " community × gene-set tests within this collection, separate from MSigDB. Zero overlaps are shown.");
  explanation.className="muted";wrap.append(explanation);
+ if(results===chdSources){const note=el("p","Griffin 99 combines the final syndromic and isolated lists. Sierant’s dominant set and Dong’s two recessive sets are separate rows. GenCC and ClinGen rows cover the genes represented in this registry release.");note.className="muted";wrap.append(note);}
  const table=el("table");table.className="terms";const header=table.createTHead().insertRow();
  for(const label of ["Gene set","Hits / testable","Expected","Fold","p","q","Overlapping genes"]){const h=el("th",label);h.scope="col";header.append(h)}
  const body=table.createTBody();
@@ -69,6 +70,7 @@ function showRelease(k, results, label){
  const clip=el("div");clip.className="clip";clip.append(table);wrap.append(clip);$("terms").replaceChildren(wrap);
 }
 function enrich(){
+ if($("collection").value==="chd-sources"&&chdSources){showRelease($("group").value,chdSources,"CHD study and source sets · DevMap-CHD 2026.09.08");return}
  if($("collection").value==="cranley-ncc"&&nccResults){showRelease($("group").value,nccResults,"DevMap-NCC v1");return}
  if($("collection").value==="cranley-chd"&&chdResults){showRelease($("group").value,chdResults,"DevMap-CHD registry");return}
 
@@ -92,7 +94,9 @@ function select(){
  $("collection").replaceChildren(option("","MSigDB (all collections)"),...cols.map(s=>option(s,({C2_CP:"Canonical pathways",C5_GO_BP:"GO Biological Process"})[s]||labels[s]||s)));
  if(hasNcc)$("collection").append(option("cranley-ncc","DevMap-NCC"));
  if(hasChd)$("collection").append(option("cranley-chd","DevMap-CHD"));
- if(hasChd&&chosen==="cranley-chd")$("collection").value="cranley-chd";
+ if(chdSources)$("collection").append(option("chd-sources","CHD study and source sets"));
+ if(chdSources&&chosen==="chd-sources")$("collection").value="chd-sources";
+ else if(hasChd&&chosen==="cranley-chd")$("collection").value="cranley-chd";
  else if(hasNcc&&chosen==="cranley-ncc")$("collection").value="cranley-ncc";
  else if(cols.includes(chosen))$("collection").value=chosen;
  enrich()
@@ -101,6 +105,7 @@ $("group").onchange=select;$("symbol").oninput=genes;$("collection").onchange=en
 
 if(isCranley){
  const collections=[
+  ["chd-sources","./assets/cranley-chd-sources.js?v=1",()=>{chdSources=window.DEVMAP_CRANLEY_CHD_SOURCES}],
   ["cranley-ncc","./assets/cranley-ncc.js?v=1",()=>{nccResults=window.DEVMAP_CRANLEY_NCC}],
   ["cranley-chd","./assets/cranley-chd.js?v=1",()=>{chdResults=window.DEVMAP_CRANLEY_CHD}]
  ];

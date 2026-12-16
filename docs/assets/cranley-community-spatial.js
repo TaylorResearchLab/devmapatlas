@@ -52,6 +52,7 @@
  async function draw(){
    const c=selected(), token=++serial, row=index.communities[c];
    picker.value=c;back.href="./cranley-communities.html#cluster="+c;
+   document.getElementById("spatial-chd-enrichment").href="./cranley-communities.html?collection=chd-sources#cluster="+c;
    document.title=title(c)+" on tissue | DevMap";
    results.replaceChildren();status.textContent="Loading "+title(c)+"…";
    const bucket=Math.floor(Number(c)/index.chunk);
