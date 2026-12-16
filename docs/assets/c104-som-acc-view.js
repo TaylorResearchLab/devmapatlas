@@ -26,9 +26,12 @@
       if(active)dot.parentNode.append(dot);
     }
     detail.textContent=group.id+" · Original "+(group.tiles.length===1?"node ":"nodes ")+group.tiles.join(" + ")+" · "+group.spots+" spots · "+Object.entries(group.anatomy).map(([key,n])=>key+": "+n).join("; ");
+    document.dispatchEvent(new CustomEvent("som-acc-selection",{detail:group}));
   }
   function restore(){
     hint.hidden=true;hint.textContent="";
+    document.dispatchEvent(new CustomEvent("som-acc-selection",{detail:null}));
+    jump.querySelector("a").href="#som-enrichment";
     enrichment.hidden=false;jump.hidden=false;
     for(const tile of tiles)resetTile(tile);
     const tile=tiles.find(t=>t.getAttribute("aria-pressed")==="true")??tiles[0];
@@ -71,8 +74,8 @@
           tile.setAttribute("aria-label",tile.dataset.originalAria+", "+g.id+", original nodes "+g.tiles.join(" and "));
         }
       }
-      enrichment.hidden=true;jump.hidden=true;
-      hint.textContent=merged.length+" groups combine neighboring SOM tiles (80th-percentile distance cutoff). Select either tile to highlight the combined spots, which can lie in separate parts of the section. Switch to Original 8 × 8 for the archived node enrichment.";
+      enrichment.hidden=true;jump.hidden=false;jump.querySelector("a").href="#som-group-enrichment";
+      hint.textContent=merged.length+" groups combine neighboring SOM tiles (80th-percentile distance cutoff). Select either tile to highlight the combined spots, which can lie in separate parts of the section. Scroll down for enrichment results.";
       const selected=groups.get(Number(tiles.find(t=>t.getAttribute("aria-pressed")==="true")?.dataset.node));
       mark(selected?.tiles.length>1?selected:merged[0]??data.groups[0]);
     }catch{
