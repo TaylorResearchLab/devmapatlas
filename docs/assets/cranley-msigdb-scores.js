@@ -40,7 +40,7 @@
       const search=add(label,"input");search.type="search";
       const scopeLabel=add(filters,"label"," Show ");
       const scope=add(scopeLabel,"select");
-      for(const [value,text] of [["short","Shortlist (q < 0.5)"],["sig","Significant only (q ≤ 0.05)"],["all","All scored pathways"]]){
+      for(const [value,text] of [["short","Shortlist (nominal p < 0.1)"],["sig","Significant only (q ≤ 0.05)"],["all","All scored pathways"]]){
         add(scope,"option",text).value=value;
       }
       scope.value="short";
@@ -59,11 +59,11 @@
       let page=0;
       function draw() {
         const q=search.value.toLowerCase().trim().replaceAll("_"," ").split(/\s+/).filter(Boolean);
-        const matched=rows.filter(r=>(scope.value==="all" || (scope.value==="sig" ? r.q<=.05 : r.q<.5)) && q.every(w=>r.term.toLowerCase().replaceAll("_"," ").includes(w)));
+        const matched=rows.filter(r=>(scope.value==="all" || (scope.value==="sig" ? r.q<=.05 : r.p<.1)) && q.every(w=>r.term.toLowerCase().replaceAll("_"," ").includes(w)));
         const sig=matched.filter(r=>r.q<=.05).length, first=25*page, last=Math.min(first+25,matched.length);
         status.textContent=matched.length ? `Showing ${first+1}–${last} of ${matched.length.toLocaleString()} scored pathways · ${sig} significant`
           : scope.value==="sig"?"No pathways pass q ≤ 0.05 in this selection."
-          :scope.value==="short"?"No pathways match the shortlist (q < 0.5). Select All scored pathways to widen the view."
+          :scope.value==="short"?"No pathways match the shortlist (nominal p < 0.1). Select All scored pathways to widen the view."
           :"No scored pathways match this search.";
         body.replaceChildren();
         for(const r of matched.slice(first,last)){
