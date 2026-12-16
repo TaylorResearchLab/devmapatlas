@@ -72,6 +72,7 @@ function enrich(){
  if($("collection").value==="cranley-ncc"&&nccResults){showRelease($("group").value,nccResults,"DevMap-NCC v1");return}
  if($("collection").value==="cranley-chd"&&chdResults){showRelease($("group").value,chdResults,"DevMap-CHD registry");return}
 
+ if(isCranley && window.renderCranleyMSigdb){const g=$("group").value;window.renderCranleyMSigdb($("terms"),g,d.groups[g].symbols.length,$("collection").value);return;}
  const k=$("collection").value,t=d.groups[$("group").value].terms.filter(x=>!k||x[1]===k).sort((a,b)=>a[5]-b[5]);
  if(!t.length){$("terms").replaceChildren(el("p",k?"No results in this collection.":"No MSigDB results for this community."));return}
  const tab=el("table");tab.className="terms";const head=tab.createTHead().insertRow();
@@ -84,9 +85,9 @@ function enrich(){
 }
 function select(){
  const k=$("group").value;history.replaceState(null,"","#cluster="+encodeURIComponent(k));map(k);genes();
- const cols=[...new Set(d.groups[k].terms.map(x=>x[1]))];
+ const cols=isCranley && window.renderCranleyMSigdb ? ["Hallmark","C2_CP","C5_GO_BP"] : [...new Set(d.groups[k].terms.map(x=>x[1]))];
  const chosen=$("collection").value, hasNcc=!!nccResults?.groups[k], hasChd=!!chdResults?.groups[k];
- $("collection").replaceChildren(option("","MSigDB (all collections)"),...cols.map(s=>option(s,labels[s]||s)));
+ $("collection").replaceChildren(option("","MSigDB (all collections)"),...cols.map(s=>option(s,({C2_CP:"Canonical pathways",C5_GO_BP:"GO Biological Process"})[s]||labels[s]||s)));
  if(hasNcc)$("collection").append(option("cranley-ncc","DevMap-NCC"));
  if(hasChd)$("collection").append(option("cranley-chd","DevMap-CHD"));
  if(hasChd&&chosen==="cranley-chd")$("collection").value="cranley-chd";
