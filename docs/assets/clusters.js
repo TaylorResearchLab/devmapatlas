@@ -84,7 +84,9 @@ function enrich(){
  const clip=el("div");clip.className="clip";clip.append(tab);$("terms").replaceChildren(clip);
 }
 function select(){
- const k=$("group").value;history.replaceState(null,"","#cluster="+encodeURIComponent(k));map(k);genes();
+ const k=$("group").value;
+ const spatialLink=$("community-spatial");if(spatialLink)spatialLink.href="./cranley-community-spatial.html#cluster="+encodeURIComponent(k);
+ history.replaceState(null,"","#cluster="+encodeURIComponent(k));map(k);genes();
  const cols=isCranley && window.renderCranleyMSigdb ? ["Hallmark","C2_CP","C5_GO_BP"] : [...new Set(d.groups[k].terms.map(x=>x[1]))];
  const chosen=$("collection").value, hasNcc=!!nccResults?.groups[k], hasChd=!!chdResults?.groups[k];
  $("collection").replaceChildren(option("","MSigDB (all collections)"),...cols.map(s=>option(s,({C2_CP:"Canonical pathways",C5_GO_BP:"GO Biological Process"})[s]||labels[s]||s)));

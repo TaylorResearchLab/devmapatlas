@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cranley community tissue maps | DevMap</title>
+<link rel="stylesheet" href="./assets/communities.css">
+<link rel="stylesheet" href="./assets/site-header.css">
+<style>
+.spatial-section{margin:1rem 0}
+.spatial-map{margin:0}.spatial-map img{display:block;width:100%;height:auto}
+.spatial-ages{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;gap:.2rem;font-weight:600;font-size:clamp(.66rem,1.5vw,1rem)}
+.spatial-legend{display:inline-block;width:7rem;height:.7rem;background:linear-gradient(90deg,#22539a,#fff,#ad192f);border:1px solid #9caab0}
+.spatial-legend-labels{display:inline-flex;width:7rem;justify-content:space-between;font-variant-numeric:tabular-nums}
+.spatial-table{min-width:39rem}.spatial-table td{font-variant-numeric:tabular-nums;white-space:nowrap}
+.spatial-table td small{color:#475d68}.spatial-table th[scope=row]{text-align:left}.spatial-meta div{margin:.3rem 0}
+</style>
+<header class="site-header"><div class="site-header__inner">
+<a class="site-header__brand" href="./" aria-label="DevMap home"><img class="site-header__logo" src="./assets/devmap.png" alt="" width="80" height="80"><span>Dev<span class="site-header__accent">Map</span></span></a>
+<nav class="site-header__nav" aria-label="Main navigation"><a href="./communities.html">Communities</a><a href="./datasets.html">Datasets</a><a href="./features.html">Explore Features</a><a href="./index.html#gene-search">Find a gene</a><a href="./index.html#resources">Resources</a><a href="./index.html#contribute">Contribute</a></nav>
+</div></header>
+<main class="wrap">
+<p class="eyebrow">DevMap / Cranley gene communities / Spatial expression</p>
+<aside class="citation"><strong>Citation:</strong> <a href="https://doi.org/10.1038/s41586-026-11125-y">Cranley et al. 2026. <cite>Dynamics of human cardiogenesis and its disruption in trisomy 21</cite>. Nature (2026).</a></aside>
+<h1>Community expression on tissue</h1>
+<p>Explore where genes in a Cranley community are relatively more expressed across five representative tissue sections.</p>
+<label>Community <select id="spatial-community" aria-label="Community"></select></label>
+<p><a id="back-community" href="./cranley-communities.html">Back to Gene UMAP and enrichment</a></p>
+<p id="spatial-status" role="status"></p><div id="spatial-results"></div>
+</main><script src="./assets/cranley-community-spatial.js?v=1"></script></html>
