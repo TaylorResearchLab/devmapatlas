@@ -89,7 +89,7 @@
         }
       }
       enrichment.hidden=true;jump.hidden=false;jump.querySelector("a").href="#som-group-enrichment";
-      hint.textContent=merged.length+" groups combine neighboring SOM tiles (80th-percentile distance cutoff). Select either tile to highlight the combined spots, which can lie in separate parts of the section. Tiles 0–2 have archived Reactome results; tested pairs have new enrichment results.";
+      hint.textContent=merged.length+" groups combine neighboring SOM tiles (80th-percentile distance cutoff). Select either tile to highlight the combined spots, which can lie in separate parts of the section. Tiles 0–2 have archived Reactome results. Other tiles show their enrichment scores or why they could not be tested.";
       const selected=groups.get(Number(tiles.find(t=>t.getAttribute("aria-pressed")==="true")?.dataset.node));
       mark(selected?.tiles.length>1?selected:merged[0]??data.groups[0]);
     }catch{

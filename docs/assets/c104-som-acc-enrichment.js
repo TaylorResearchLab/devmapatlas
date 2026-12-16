@@ -20,13 +20,9 @@
     tools.replaceChildren();result.replaceChildren();
     host.hidden=!group;
     if(!group)return;
-    title.textContent="Grouped SOM enrichment · "+group.id;
-    if(group.tiles.length!==2){
-      const tile=group.tiles[0];
-      add(result,"p","Tile "+tile+" is a single tile and was outside the merged-pair run."+
-        (tile<3?" Its archived results are in Original 8 × 8.":""));
-      return;
-    }
+    const single=group.tiles.length===1;
+    const unit=single?"tile":"pair";
+    title.textContent="Grouped SOM enrichment · "+group.id+(single?" · Tile "+group.tiles[0]:"");
     add(result,"p","Loading enrichment…");
     try{
       if(!cache.has(group.id))cache.set(group.id,fetch("./assets/c104-acc-gsea-"+group.id+".txt?v=jenner1").then(async r=>{
@@ -39,7 +35,11 @@
       if(data.id!==group.id||data.tiles.join(",")!==group.tiles.join(","))throw Error("Group mismatch");
       result.replaceChildren();
       if(data.state==="INSUFFICIENT_COMMON_SUPPORT"){
-        add(result,"p","Not tested: too few comparable spots for this tile pair.");
+        if(data.support){
+          const {common_pos,common_neg,common_strata}=data.support;
+          add(result,"p","Not tested: "+common_pos+" tile spots and "+common_neg+" comparison spots across "+common_strata+
+            " shared strata. The test requires at least five spots per arm and two shared strata.");
+        }else add(result,"p","Not tested: too few comparable spots for this tile pair.");
         return;
       }
       if(data.state!=="SUPPORTED")throw Error("Unrecognized analysis status");
@@ -57,9 +57,11 @@
         const holds=r=>{const b=other.get(r[0]);return hit(r)&&hit(b)&&r[1]*b[1]>0;};
         const q=filter.value.trim().toLowerCase();
         const rows=selected.rows.filter(r=>rowLabel(r[0]).toLowerCase().includes(q)&&(!retained.checked||holds(r)));
-        add(result,"p",selected.pos+" pair spots vs "+selected.neg+" comparison spots · "+selected.ranked.toLocaleString()+" ranked genes.");
-        const note=add(result,"p","Comparison spots come from the same anatomy and spatial strata in C104. Positive NES favors the pair; negative NES favors comparison spots.");
+        add(result,"p",selected.pos+" "+unit+" spots vs "+selected.neg+" comparison spots · "+selected.ranked.toLocaleString()+" ranked genes.");
+        const note=add(result,"p","Comparison spots come from the same anatomy and spatial strata in C104. Positive NES favors the "+unit+"; negative NES favors comparison spots.");
         note.className="muted";
+        if(selected.ties/selected.ranked>=.05)add(result,"p", (100*selected.ties/selected.ranked).toFixed(1)+
+          "% of rank scores are tied in this comparison. Pathway ranks can change with the order of tied genes.").className="muted";
         add(result,"p",rows.length.toLocaleString()+" matching terms · "+rows.filter(hit).length+" with GSEA FDR < 0.05 · "+rows.filter(holds).length+" in the same direction below 0.05 in both comparisons.");
         if(selected.tested!==selected.rows.length)add(result,"p","Showing "+selected.rows.length.toLocaleString()+" of "+selected.tested.toLocaleString()+" tested terms. KEGG and BioCarta rows are retained in the analysis archive; FDR is from the original full collection.").className="muted";
         if(!rows.length){add(result,"p","No terms match these filters.");return;}

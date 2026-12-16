@@ -35,7 +35,7 @@ h1{line-height:1.15}a{color:#155f61}.layout{display:grid;grid-template-columns:1
 </section>
 <section class="gene-panel" id="som-group-enrichment" aria-labelledby="som-group-enrichment-title" hidden>
 <h2 id="som-group-enrichment-title">Grouped SOM enrichment</h2>
-<p>GSEA on 12 supported merged pairs. Nine pairs had too few comparable spots; 22 single tiles were outside this run. FDR is calculated separately within each ranking and collection.</p>
+<p>GSEA results for 12 merged pairs and five individual tiles. Other groups show why they could not be tested. Tiles 0–2 retain their archived Reactome results. FDR is calculated separately within each ranking and collection.</p>
 <div class="tools"></div>
 <div aria-live="polite"></div>
 <p class="muted">Derived scores only, from <a href="https://www.gsea-msigdb.org/gsea/msigdb/">MSigDB</a> 2026.1.Hs (Broad Institute, MIT and Regents of the University of California; <a href="https://www.gsea-msigdb.org/gsea/msigdb_license_terms.jsp">terms and attribution</a>), DevMap-CHD and DevMap-NCC. No source gene sets or leading-edge gene lists are included.</p>
@@ -55,4 +55,4 @@ for(const button of buttons)button.addEventListener('click',()=>{
   const n=labels.reduce((s,[,v])=>s+v,0);
   document.querySelector('#detail').textContent=n?('Node '+selected+' · '+n+' spots · '+labels.map(([l,v])=>l+': '+v).join('; ')):('Node '+selected+' · no assigned spots');
 });
-</script><script src="./assets/c104-som-enrichment.js?v=3" defer></script><script src="./assets/c104-som-acc-enrichment.js?v=jenner1" defer></script><script src="./assets/c104-som-acc-view.js?v=archive1" defer></script></body></html>
+</script><script src="./assets/c104-som-enrichment.js?v=3" defer></script><script src="./assets/c104-som-acc-enrichment.js?v=jenner2" defer></script><script src="./assets/c104-som-acc-view.js?v=archive2" defer></script></body></html>
