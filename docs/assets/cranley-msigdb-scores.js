@@ -38,9 +38,12 @@
       const filters=add(panel,"div");
       const label=add(filters,"label","Filter pathways ");
       const search=add(label,"input");search.type="search";
-      const sigLabel=add(filters,"label"," ");
-      const only=add(sigLabel,"input");only.type="checkbox";
-      sigLabel.append(document.createTextNode(" Significant only (q ≤ 0.05)"));
+      const scopeLabel=add(filters,"label"," Show ");
+      const scope=add(scopeLabel,"select");
+      for(const [value,text] of [["short","Shortlist (q < 0.5)"],["sig","Significant only (q ≤ 0.05)"],["all","All scored pathways"]]){
+        add(scope,"option",text).value=value;
+      }
+      scope.value="short";
       const status=add(panel,"p");status.setAttribute("aria-live","polite");
       const clip=add(panel,"div");clip.className="clip";clip.tabIndex=0;
       clip.setAttribute("aria-label","Scrollable pathway scores");
@@ -56,10 +59,12 @@
       let page=0;
       function draw() {
         const q=search.value.toLowerCase().trim().replaceAll("_"," ").split(/\s+/).filter(Boolean);
-        const matched=rows.filter(r=>(!only.checked||r.q<=.05) && q.every(w=>r.term.toLowerCase().replaceAll("_"," ").includes(w)));
+        const matched=rows.filter(r=>(scope.value==="all" || (scope.value==="sig" ? r.q<=.05 : r.q<.5)) && q.every(w=>r.term.toLowerCase().replaceAll("_"," ").includes(w)));
         const sig=matched.filter(r=>r.q<=.05).length, first=25*page, last=Math.min(first+25,matched.length);
         status.textContent=matched.length ? `Showing ${first+1}–${last} of ${matched.length.toLocaleString()} scored pathways · ${sig} significant`
-          : only.checked?"No pathways pass the adjusted q ≤ 0.05 cutoff in this selection.":"No scored pathways match this search.";
+          : scope.value==="sig"?"No pathways pass q ≤ 0.05 in this selection."
+          :scope.value==="short"?"No pathways match the shortlist (q < 0.5). Select All scored pathways to widen the view."
+          :"No scored pathways match this search.";
         body.replaceChildren();
         for(const r of matched.slice(first,last)){
           const tr=body.insertRow(), name=add(tr,"th",r.label);name.scope="row";name.title=r.term;name.style.textTransform="none";
@@ -72,7 +77,7 @@
         prev.disabled=!page;next.disabled=last>=matched.length;
       }
       prev.onclick=()=>{page--;draw()};next.onclick=()=>{page++;draw()};
-      search.oninput=only.onchange=()=>{page=0;draw()};draw();
+      search.oninput=scope.onchange=()=>{page=0;draw()};draw();
     } catch {
       if(current.get(root)===panel && panel.isConnected){
         progress.textContent="The saved enrichment scores could not load.";
